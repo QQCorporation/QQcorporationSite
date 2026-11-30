@@ -1,0 +1,596 @@
+/* ==========================================================================
+   QQCorporation — 6-Col Obsidian Shutter Preloader, Drawer, Reticle Cursor,
+   and Interactive QQ Optical Radar Overlay
+   ========================================================================== */
+
+/* ---------- 1. Stepped 6-Column Obsidian Shutter Preloader ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.preloader__cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.preloader__col {
+  background: #0A0C0E;
+  border-right: 1px solid rgba(241, 242, 238, 0.07);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.preloader__col:last-child { border-right: none; }
+
+.preloader__hud {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  color: var(--mineral);
+  will-change: transform, opacity;
+}
+
+.preloader__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel-light);
+}
+
+.preloader__counter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader__bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(241, 242, 238, 0.14);
+  overflow: hidden;
+}
+
+.preloader__bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .preloader__cols { grid-template-columns: repeat(3, 1fr); }
+  .preloader__col:nth-child(n + 4) { display: none; }
+}
+
+/* ---------- 2. Unpacking Menu Pod (Morphs Directly Out of the MENU Button) ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer-backdrop);
+  background: rgba(12, 14, 16, 0.36);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-pod {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: min(400px, calc(100vw - 2 * var(--gutter) + 14px));
+  z-index: 2;
+  border-radius: var(--radius-sm);
+  background: var(--obsidian);
+  color: var(--mineral);
+  border: 1px solid rgba(200, 255, 46, 0.36);
+  padding: 3.45rem 1.4rem 1.35rem;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.48);
+  /* Unpacks directly from the MENU button rectangle at top-right */
+  clip-path: inset(7px 7px calc(100% - 37px) calc(100% - 96px) round 2px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+  transition:
+    clip-path 0.56s var(--ease-expo),
+    opacity 0.2s ease;
+}
+
+.menu-pod.is-open {
+  clip-path: inset(0px 0px 0px 0px round 4px);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-pod__meta {
+  position: absolute;
+  top: 1.05rem;
+  left: 1.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease 0.14s, transform 0.4s var(--ease-expo) 0.14s;
+}
+
+.menu-pod.is-open .menu-pod__meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-pod__nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(241, 242, 238, 0.12);
+}
+
+.menu-pod__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(241, 242, 238, 0.1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--mineral);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    color var(--dur-ui) ease,
+    opacity 380ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
+
+.menu-pod__link > span {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.menu-pod.is-open .menu-pod__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-pod.is-open .menu-pod__link:nth-child(1) { transition-delay: 0.06s; }
+.menu-pod.is-open .menu-pod__link:nth-child(2) { transition-delay: 0.1s; }
+.menu-pod.is-open .menu-pod__link:nth-child(3) { transition-delay: 0.14s; }
+.menu-pod.is-open .menu-pod__link:nth-child(4) { transition-delay: 0.18s; }
+
+.menu-pod__link:hover {
+  color: var(--lime);
+}
+
+.menu-pod__link:hover > span:first-child {
+  transform: translateX(8px);
+}
+
+.menu-pod__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--steel-light);
+}
+
+.menu-pod__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-light);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease 0.26s, transform 0.4s var(--ease-expo) 0.26s;
+}
+
+.menu-pod.is-open .menu-pod__foot {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-pod__foot a:hover {
+  color: var(--lime);
+}
+
+/* ---------- 3. Architectural Reticle Custom Cursor (Desktop Only) ---------- */
+.custom-cursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-cursor);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate3d(-100px, -100px, 0);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  .custom-cursor.is-visible { opacity: 1; }
+
+  .cursor-reticle {
+    width: 24px;
+    height: 24px;
+    color: var(--text-primary);
+    transition: transform 0.28s var(--ease-expo), opacity 0.2s ease, color 0.25s ease;
+  }
+
+  .cursor-pill {
+    position: absolute;
+    padding: 0.44rem 0.9rem;
+    border-radius: var(--radius-xs);
+    background: var(--lime);
+    color: var(--obsidian);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transform: scale(0.45);
+    opacity: 0;
+    transition: transform 0.3s var(--ease-expo), opacity 0.2s ease;
+  }
+
+  .cursor-star {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    color: var(--lime);
+    transform: scale(0.3) rotate(-30deg);
+    opacity: 0;
+    transition: transform 0.38s var(--ease-expo), opacity 0.22s ease;
+  }
+
+  .cursor-lens {
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1.5px solid var(--lime);
+    background: rgba(200, 255, 46, 0.12);
+    transform: scale(0.2);
+    opacity: 0;
+    transition: transform 0.42s var(--ease-expo), opacity 0.28s ease;
+  }
+
+  .custom-cursor[data-mode="link"] .cursor-reticle {
+    transform: scale(1.6) rotate(45deg);
+    color: var(--lime);
+  }
+
+  .custom-cursor[data-mode="project"] .cursor-reticle {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  .custom-cursor[data-mode="project"] .cursor-pill {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .custom-cursor[data-mode="star"] .cursor-reticle {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  .custom-cursor[data-mode="star"] .cursor-star {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .custom-cursor[data-mode="cta"] .cursor-reticle {
+    transform: scale(0.75);
+    color: var(--lime);
+  }
+  .custom-cursor[data-mode="cta"] .cursor-lens {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- 4. Fullscreen Laser Beam + Rocket Launch FX Stage ---------- */
+.launch-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-radar);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.laser-beam {
+  position: fixed;
+  bottom: 0;
+  width: 6px;
+  height: 100vh;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--lime) 40%, rgba(200, 255, 46, 0) 100%);
+  box-shadow: 0 0 24px var(--lime), 0 0 70px rgba(200, 255, 46, 0.85);
+  transform-origin: bottom center;
+  transform: translateX(-50%) scaleY(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.laser-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 80% 95%, rgba(200, 255, 46, 0.42), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.launch-rocket {
+  position: fixed;
+  width: 44px;
+  height: 76px;
+  transform: translate(-50%, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 18px rgba(200, 255, 46, 0.8));
+}
+
+.launch-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--lime);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.launch-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translate(-50%, 24px);
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--radius-xs);
+  background: var(--lime);
+  color: var(--obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.45s var(--ease-expo);
+}
+
+.launch-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 5. Smart Right-Click Context Menu (Empty Canvas Only) ---------- */
+.ctx-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-radar) + 40);
+  width: 256px;
+  border-radius: var(--radius-sm);
+  background: var(--obsidian);
+  color: var(--mineral);
+  border: 1px solid rgba(200, 255, 46, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  padding: 0.45rem;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.18s var(--ease-expo);
+}
+
+.ctx-menu.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.ctx-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.55rem 0.45rem;
+  border-bottom: 1px solid rgba(241, 242, 238, 0.1);
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.ctx-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.6rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--mineral);
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ctx-menu__item:hover,
+.ctx-menu__item:focus-visible {
+  background: var(--lime);
+  color: var(--obsidian);
+  outline: none;
+}
+
+.ctx-menu__kbd {
+  font-size: 0.64rem;
+  opacity: 0.65;
+}
+
+.ctx-menu__sep {
+  height: 1px;
+  background: rgba(241, 242, 238, 0.1);
+  margin: 0.32rem 0.35rem;
+}
+
+.ctx-menu__hint {
+  padding: 0.4rem 0.55rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--steel-light);
+  line-height: 1.4;
+}
+
+/* ---------- 7. Instant Command Palette (Ctrl+K, Raycast-Fast) ---------- */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-radar) + 50);
+  background: rgba(12, 14, 16, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(4.5rem, 12vh, 8rem) 1rem 2rem;
+}
+
+.cmd-backdrop[hidden] {
+  display: none;
+}
+
+.cmd-dialog {
+  width: min(540px, 100%);
+  border-radius: var(--radius-sm);
+  background: var(--obsidian);
+  color: var(--mineral);
+  border: 1px solid rgba(200, 255, 46, 0.35);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.05rem;
+  border-bottom: 1px solid rgba(241, 242, 238, 0.12);
+}
+
+.cmd-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+.cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--mineral);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--steel-light);
+}
+
+.cmd-esc {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 2px;
+  border: 1px solid rgba(241, 242, 238, 0.22);
+  color: var(--steel-light);
+}
+
+.cmd-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--mineral);
+  text-align: left;
+}
+
+.cmd-item.is-active,
+.cmd-item:hover {
+  background: var(--lime);
+  color: var(--obsidian);
+}
+
+.cmd-item__meta {
+  font-size: 0.66rem;
+  opacity: 0.72;
+}
+
+.cmd-empty {
+  padding: 1.25rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--steel-light);
+}

@@ -1,0 +1,282 @@
+/* ==========================================================================
+   QQCorporation — Base, 6-Column Technical Blueprint Grid & Kinetic Words
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color var(--ease-theme), color var(--ease-theme);
+  min-height: 100svh;
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--lime-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Persistent 6-Column (3-Column Mobile) Blueprint Hairline Grid */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grid);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.bg-grid__col {
+  border-right: 1px solid var(--grid-line);
+  transition: border-color var(--ease-theme);
+}
+
+.bg-grid__col:last-child {
+  border-right: none;
+}
+
+@media (max-width: 768px) {
+  .bg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bg-grid__col:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+.site-main {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Technical Monospace Micro-Tag */
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--ease-theme);
+}
+
+.lime-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--lime-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Kinetic Random Character-Swap Containers (Word-Safe) */
+.kinetic-word {
+  display: inline-flex;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.kinetic-char {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: inherit;
+}
+
+.kinetic-char__track {
+  display: inline-block;
+  will-change: transform;
+}
+
+.kinetic-char__clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.kinetic-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+/* Line Reveal Mask */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.02em 0.08em 0;
+  margin-bottom: -0.08em;
+}
+
+.reveal-mask__inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Language Switch Soft Blur + Opacity Crossfade (Non-kinetic visible text) */
+.lang-fade {
+  transition: opacity 190ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 190ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 190ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lang-fade.is-swapping {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(3px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard Skip-to-Content Link (WCAG 2.1) */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: var(--gutter);
+  z-index: calc(var(--z-preloader) + 20);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--lime-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: translateY(-220%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Theme Circular Wave Reveal (View Transitions API + Fallback)
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: var(--z-transition);
+}
+
+/* Reduced motion: drop movement & looping, keep gentle opacity/color cues */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .marquee__track,
+  .marquee__star,
+  .orbit-badge__ring {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 160ms !important;
+  }
+}

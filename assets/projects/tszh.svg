@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <rect width="1200" height="760" fill="#F1F2EE"/>
+  <!-- Architectural hairline grid -->
+  <g stroke="#D6CEC7" stroke-width="1">
+    <line x1="150" y1="0" x2="150" y2="760"/>
+    <line x1="300" y1="0" x2="300" y2="760"/>
+    <line x1="450" y1="0" x2="450" y2="760"/>
+    <line x1="600" y1="0" x2="600" y2="760"/>
+    <line x1="750" y1="0" x2="750" y2="760"/>
+    <line x1="900" y1="0" x2="900" y2="760"/>
+    <line x1="1050" y1="0" x2="1050" y2="760"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="640" x2="1200" y2="640"/>
+  </g>
+  <!-- Browser frame -->
+  <rect x="96" y="72" width="1008" height="616" rx="14" fill="#FFFFFF" stroke="#0C0E10" stroke-width="2"/>
+  <rect x="96" y="72" width="1008" height="48" rx="14" fill="#0C0E10"/>
+  <rect x="96" y="106" width="1008" height="14" fill="#0C0E10"/>
+  <circle cx="128" cy="96" r="6" fill="#C8FF2E"/>
+  <circle cx="150" cy="96" r="6" fill="#5C5652"/>
+  <circle cx="172" cy="96" r="6" fill="#5C5652"/>
+  <text x="206" y="101" fill="#E6E1DD" font-family="monospace" font-size="14" letter-spacing="1.5">HOA PORTAL // ТСЖ КАБИНЕТ ЖИЛЬЦА — BUILD 0.4</text>
+  <rect x="938" y="84" width="142" height="24" rx="12" fill="#C8FF2E"/>
+  <text x="1009" y="100" text-anchor="middle" fill="#0C0E10" font-family="sans-serif" font-weight="700" font-size="11" letter-spacing="1">IN PROGRESS</text>
+
+  <!-- Sidebar -->
+  <rect x="120" y="144" width="210" height="520" rx="10" fill="#F7F5F2" stroke="#D8D1CA" stroke-width="1.5"/>
+  <text x="144" y="182" fill="#0C0E10" font-family="sans-serif" font-weight="800" font-size="18" letter-spacing="0.5">ДОМ №14 / КОРП. 2</text>
+  <text x="144" y="204" fill="#7A726C" font-family="monospace" font-size="11">312 КВАРТИР · ОНЛАЙН</text>
+  <rect x="140" y="228" width="170" height="38" rx="8" fill="#0C0E10"/>
+  <text x="156" y="252" fill="#E6E1DD" font-family="sans-serif" font-weight="600" font-size="13">● Обзор и квитанции</text>
+  <rect x="140" y="278" width="170" height="36" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <text x="156" y="301" fill="#3F3A37" font-family="sans-serif" font-size="13">Показания счётчиков</text>
+  <rect x="140" y="326" width="170" height="36" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <text x="156" y="349" fill="#3F3A37" font-family="sans-serif" font-size="13">Заявки в диспетчерскую</text>
+  <rect x="140" y="374" width="170" height="36" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <text x="156" y="397" fill="#3F3A37" font-family="sans-serif" font-size="13">Голосования ОСС</text>
+  <rect x="140" y="544" width="170" height="96" rx="8" fill="#F0FAD4" stroke="#C8FF2E" stroke-width="1.5"/>
+  <text x="156" y="572" fill="#0C0E10" font-family="monospace" font-weight="700" font-size="11">СТАТУС СБОРКИ</text>
+  <rect x="156" y="588" width="138" height="8" rx="4" fill="#D5EC92"/>
+  <rect x="156" y="588" width="96" height="8" rx="4" fill="#0C0E10"/>
+  <text x="156" y="618" fill="#3F3A37" font-family="monospace" font-size="11">API + UI · 68%</text>
+
+  <!-- Main dashboard grid -->
+  <!-- Card 1: Balance -->
+  <rect x="354" y="144" width="348" height="176" rx="10" fill="#0C0E10"/>
+  <text x="380" y="180" fill="#9A918A" font-family="monospace" font-size="12" letter-spacing="1">НАЧИСЛЕНИЯ / НОЯБРЬ</text>
+  <text x="380" y="240" fill="#E6E1DD" font-family="sans-serif" font-weight="800" font-size="44">6 480 ₽</text>
+  <rect x="380" y="264" width="134" height="32" rx="16" fill="#C8FF2E"/>
+  <text x="447" y="284" text-anchor="middle" fill="#0C0E10" font-family="sans-serif" font-weight="700" font-size="12">ОПЛАТИТЬ</text>
+  <text x="530" y="284" fill="#ADA8A4" font-family="monospace" font-size="12">ДО 25.11</text>
+
+  <!-- Card 2: Meters -->
+  <rect x="726" y="144" width="354" height="176" rx="10" fill="#F7F5F2" stroke="#D8D1CA" stroke-width="1.5"/>
+  <text x="752" y="180" fill="#5C5652" font-family="monospace" font-size="12" letter-spacing="1">СЧЁТЧИКИ · ХВС / ГВС / ЭЛЕКТРО</text>
+  <g transform="translate(752, 200)">
+    <rect width="94" height="92" rx="8" fill="#FFFFFF" stroke="#D8D1CA"/>
+    <text x="14" y="28" fill="#7A726C" font-family="monospace" font-size="11">ХВС</text>
+    <text x="14" y="64" fill="#0C0E10" font-family="sans-serif" font-weight="800" font-size="22">142.8</text>
+    <text x="14" y="82" fill="#C8FF2E" font-family="monospace" font-size="10">м³ OK</text>
+    <rect x="106" width="94" height="92" rx="8" fill="#FFFFFF" stroke="#D8D1CA"/>
+    <text x="120" y="28" fill="#7A726C" font-family="monospace" font-size="11">ГВС</text>
+    <text x="120" y="64" fill="#0C0E10" font-family="sans-serif" font-weight="800" font-size="22">088.4</text>
+    <text x="120" y="82" fill="#C8FF2E" font-family="monospace" font-size="10">м³ OK</text>
+    <rect x="212" width="94" height="92" rx="8" fill="#FFFFFF" stroke="#D8D1CA"/>
+    <text x="226" y="28" fill="#7A726C" font-family="monospace" font-size="11">Т1/Т2</text>
+    <text x="226" y="64" fill="#0C0E10" font-family="sans-serif" font-weight="800" font-size="22">4190</text>
+    <text x="226" y="82" fill="#5C5652" font-family="monospace" font-size="10">кВт·ч</text>
+  </g>
+
+  <!-- Card 3: Architectural Blueprint / Tickets -->
+  <rect x="354" y="344" width="726" height="320" rx="10" fill="#F7F5F2" stroke="#D8D1CA" stroke-width="1.5"/>
+  <text x="380" y="382" fill="#5C5652" font-family="monospace" font-size="12" letter-spacing="1">АКТИВНЫЕ ЗАЯВКИ И ОБЪЯВЛЕНИЯ ДОМА</text>
+  <!-- Wireframe bars chart + rows -->
+  <rect x="380" y="406" width="420" height="66" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <circle cx="408" cy="439" r="8" fill="#C8FF2E"/>
+  <text x="430" y="434" fill="#0C0E10" font-family="sans-serif" font-weight="700" font-size="15">Освещение во 2-м подъезде</text>
+  <text x="430" y="456" fill="#7A726C" font-family="monospace" font-size="12">#408 · В РАБОТЕ У ЭЛЕКТРИКА</text>
+
+  <rect x="380" y="486" width="420" height="66" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <circle cx="408" cy="519" r="8" fill="#0C0E10"/>
+  <text x="430" y="514" fill="#0C0E10" font-family="sans-serif" font-weight="700" font-size="15">Голосование: шлагбаум во дворе</text>
+  <text x="430" y="536" fill="#7A726C" font-family="monospace" font-size="12">КВОРУМ 74% · ЗАКРЫТИЕ 12 ДЕК</text>
+
+  <rect x="380" y="566" width="420" height="66" rx="8" fill="#FFFFFF" stroke="#E0DAD4"/>
+  <circle cx="408" cy="599" r="8" fill="#C6BBB2"/>
+  <text x="430" y="594" fill="#0C0E10" font-family="sans-serif" font-weight="700" font-size="15">Плановая промывка стояков</text>
+  <text x="430" y="616" fill="#7A726C" font-family="monospace" font-size="12">УВЕДОМЛЕНИЕ · ЧЕТВЕРГ 10:00–13:00</text>
+
+  <!-- Mini building wireframe illustration -->
+  <g transform="translate(830, 406)">
+    <rect width="224" height="226" rx="8" fill="#0C0E10"/>
+    <path d="M44 196V64L112 34L180 64V196" stroke="#C8FF2E" stroke-width="2" fill="none"/>
+    <line x1="112" y1="34" x2="112" y2="196" stroke="#3D3D3D" stroke-width="1.5"/>
+    <g fill="#E6E1DD" opacity="0.85">
+      <rect x="62" y="84" width="16" height="20" rx="2"/>
+      <rect x="86" y="84" width="16" height="20" rx="2"/>
+      <rect x="122" y="84" width="16" height="20" rx="2"/>
+      <rect x="146" y="84" width="16" height="20" rx="2"/>
+      <rect x="62" y="118" width="16" height="20" rx="2"/>
+      <rect x="86" y="118" width="16" height="20" rx="2" fill="#C8FF2E"/>
+      <rect x="122" y="118" width="16" height="20" rx="2"/>
+      <rect x="146" y="118" width="16" height="20" rx="2"/>
+      <rect x="62" y="152" width="16" height="20" rx="2"/>
+      <rect x="146" y="152" width="16" height="20" rx="2" fill="#C8FF2E"/>
+    </g>
+    <rect x="98" y="160" width="28" height="36" rx="4" stroke="#E6E1DD" stroke-width="1.5"/>
+    <line x1="26" y1="196" x2="198" y2="196" stroke="#5C5652" stroke-width="2"/>
+  </g>
+</svg>

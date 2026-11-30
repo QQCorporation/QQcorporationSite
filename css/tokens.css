@@ -1,0 +1,89 @@
+/* ==========================================================================
+   QQCorporation — Original Swiss-Tech Editorial Tokens
+   Mineral Alabaster (#F1F2EE) + Obsidian Carbon (#0C0E10) + Acid Lime (#C8FF2E)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --mineral: #F1F2EE;
+  --mineral-alt: #E6E8E2;
+  --obsidian: #0C0E10;
+  --carbon: #15181C;
+  --carbon-elevated: #1C2026;
+  --white: #FFFFFF;
+  --steel: #5A626A;
+  --steel-light: #8C959F;
+  --lime: #C8FF2E;
+  --lime-ink: #0C0E10;
+
+  /* Semantic Tokens — Light Mode (Default) */
+  --bg-primary: var(--mineral);
+  --bg-surface: var(--white);
+  --bg-subtle: var(--mineral-alt);
+  --bg-glass: rgba(241, 242, 238, 0.82);
+  --grid-line: rgba(12, 14, 16, 0.11);
+  --border-strong: rgba(12, 14, 16, 0.22);
+  --text-primary: var(--obsidian);
+  --text-secondary: var(--steel);
+  --text-muted: #555D66;
+  --text-display-muted: #5A626A;
+  --accent: var(--lime);
+  --accent-text: var(--obsidian);
+  --mascot-stroke: rgba(12, 14, 16, 0.18);
+  --mascot-accent: #7A9E00;
+  --shadow-card: 0 18px 44px rgba(12, 14, 16, 0.06);
+
+  /* Typography — Wide Avant-Garde Display + Technical Mono + Clean Sans */
+  --font-display: 'Unbounded', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Architectural Geometry (Sharp Precision, 2px–4px radii) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+  --gutter: clamp(1rem, 2.4vw, 2.5rem);
+  --header-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-theme: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-ui: 220ms;
+
+  /* Z-index Layers */
+  --z-grid: 1;
+  --z-content: 10;
+  --z-drawer-backdrop: 180;
+  --z-drawer: 210;
+  --z-chrome: 220;
+  --z-radar: 300;
+  --z-preloader: 500;
+  --z-transition: 600;
+  --z-cursor: 900;
+}
+
+/* Dark Mode (Manual toggle OR ScrollTrigger Auto-Dark on Contact Section) */
+[data-theme="dark"],
+.is-auto-dark {
+  --bg-primary: var(--obsidian);
+  --bg-surface: var(--carbon);
+  --bg-subtle: var(--carbon-elevated);
+  --bg-glass: rgba(12, 14, 16, 0.84);
+  --grid-line: rgba(241, 242, 238, 0.1);
+  --border-strong: rgba(241, 242, 238, 0.22);
+  --text-primary: var(--mineral);
+  --text-secondary: var(--steel-light);
+  --text-muted: #8A949E;
+  --text-display-muted: #8C959F;
+  --mascot-stroke: rgba(241, 242, 238, 0.22);
+  --mascot-accent: var(--lime);
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 58px;
+  }
+}

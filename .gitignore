@@ -1,0 +1,15 @@
+# Private server lead storage (152-FZ PDn — never commit!)
+storage/leads.jsonl
+storage/*.log
+storage/*.json
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

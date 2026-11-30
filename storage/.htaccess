@@ -1,0 +1,6 @@
+# Protect stored lead logs from direct web access
+Require all denied
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

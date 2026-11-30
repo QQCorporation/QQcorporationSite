@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Страница не найдена | QQCorporation</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=11">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <style>
+    .nf-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100svh;
+      padding: 2rem var(--gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.4rem;
+    }
+    .nf-code {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(4.5rem, 16vw, 12rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+    .nf-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .nf-desc {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 44ch;
+      line-height: 1.55;
+    }
+    .nf-btn {
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: var(--radius-xs);
+      background: var(--accent);
+      color: var(--lime-ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+  </div>
+  <main class="nf-wrap">
+    <span class="mono-tag">QQ CORPORATION // ERROR</span>
+    <div class="nf-code">404</div>
+    <h1 class="nf-title" id="nf-title">Страница не найдена</h1>
+    <p class="nf-desc" id="nf-desc">Такого адреса на сайте нет — возможно, ссылка устарела или в ней опечатка.</p>
+    <a href="/" class="nf-btn" id="nf-btn">← На главную</a>
+  </main>
+  <script>
+    try {
+      if (localStorage.getItem('qq_theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      if (localStorage.getItem('qq_lang') === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = '404 — Page Not Found | QQCorporation';
+        document.getElementById('nf-title').textContent = 'Page Not Found';
+        document.getElementById('nf-desc').textContent = 'This route does not exist — the link may be outdated or mistyped.';
+        document.getElementById('nf-btn').textContent = '← Back to Home';
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQCorporation — Разработка сайтов, Nuxt и веб-платформ</title>
+  <meta name="description" content="QQCorporation — независимый коллектив веб-разработчиков. Создаём быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы под ключ. Оставьте заявку.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F1F2EE">
+
+  <!-- TODO: замените https://YOUR_DOMAIN на ваш боевой домен перед публикацией -->
+  <link rel="canonical" href="https://YOUR_DOMAIN/">
+  <!-- Верификация вебмастеров (раскомментируйте после подключения):
+  <meta name="google-site-verification" content="YOUR_GOOGLE_TOKEN">
+  <meta name="yandex-verification" content="YOUR_YANDEX_TOKEN">
+  -->
+
+  <!-- Open Graph (Telegram, VK, Discord, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QQCorporation">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
+  <meta property="og:description" content="Независимый веб-коллектив. Быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы без лишней воды.">
+  <meta property="og:url" content="https://YOUR_DOMAIN/">
+  <meta property="og:image" content="https://YOUR_DOMAIN/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QQCorporation — Цифровые системы, разработка на Nuxt и Vue">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
+  <meta name="twitter:description" content="Независимый веб-коллектив. Быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы.">
+  <meta name="twitter:image" content="https://YOUR_DOMAIN/assets/og-cover.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Structured Data (Schema.org JSON-LD — строго по реальным фактам сайта) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://YOUR_DOMAIN/#organization",
+        "name": "QQCorporation",
+        "url": "https://YOUR_DOMAIN/",
+        "logo": "https://YOUR_DOMAIN/assets/favicon.svg",
+        "description": "Независимый коллектив веб-разработчиков. Создаём быстрые сайты на Nuxt и Vue, веб-платформы и интерактивные интерфейсы.",
+        "sameAs": [
+          "https://github.com/QQCorporation"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://YOUR_DOMAIN/#website",
+        "url": "https://YOUR_DOMAIN/",
+        "name": "QQCorporation",
+        "inLanguage": ["ru", "en"],
+        "publisher": {
+          "@id": "https://YOUR_DOMAIN/#organization"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://YOUR_DOMAIN/#webpage",
+        "url": "https://YOUR_DOMAIN/",
+        "name": "QQCorporation — Разработка сайтов, Nuxt и веб-платформ",
+        "isPartOf": {
+          "@id": "https://YOUR_DOMAIN/#website"
+        },
+        "about": {
+          "@id": "https://YOUR_DOMAIN/#organization"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Портфолио проектов QQCorporation",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Viktoria on Stilts",
+                "url": "https://viktoriaonstilts.ru/",
+                "description": "Сайт онлайн-психолога на Nuxt с направлениями терапии, статьями, тестами и онлайн-записью."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Improve Production",
+                "url": "https://improveprod.ru/",
+                "description": "Сайт креативного ИИ-продакшна, нейромонтажа и рекламного видео на Nuxt."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Theory",
+                "codeRepository": "https://github.com/QQCorporation/Theory",
+                "description": "Открытая база знаний и структурированная теория для подготовки к ЕГЭ."
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Original Typography: Unbounded (Cyrillic+Latin Wide Geometric) + JetBrains Mono + Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,500;0,600;0,700;1,600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css?v=11">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/sections.css?v=11">
+  <link rel="stylesheet" href="css/overlays.css?v=11">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
+  <!-- Persistent 6-Column (3-Column Mobile) Blueprint Grid -->
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div>
+    <div class="bg-grid__col"></div>
+  </div>
+
+  <!-- Stepped 6-Column Obsidian Shutter Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__cols">
+      <div class="preloader__col"></div>
+      <div class="preloader__col"></div>
+      <div class="preloader__col"></div>
+      <div class="preloader__col"></div>
+      <div class="preloader__col"></div>
+      <div class="preloader__col"></div>
+    </div>
+    <div class="preloader__hud" id="preloader-hud">
+      <div class="preloader__top">
+        <span>QQ // CORP SYSTEM</span>
+        <span>BOOT</span>
+      </div>
+      <div class="preloader__counter" id="preloader-counter">00%</div>
+      <div class="preloader__bar-track">
+        <div class="preloader__bar-fill" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Width Telemetry Navigation Rail -->
+  <header class="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <a href="#hero" class="brand-mark" data-cursor="link" data-scroll-to="#hero">
+      <span class="brand-mark__badge">QQ</span>
+      <span class="brand-mark__name">QQ CORPORATION</span>
+    </a>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-switch__btn" data-lang-btn="ru" data-cursor="link">RU</button>
+        <button type="button" class="lang-switch__btn" data-lang-btn="en" data-cursor="link">EN</button>
+      </div>
+
+      <button
+        type="button"
+        class="theme-btn"
+        id="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        data-cursor="link"
+      >
+        <svg class="theme-btn__sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="theme-btn__moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+        </svg>
+      </button>
+
+      <div class="menu-anchor">
+        <button
+          type="button"
+          class="menu-trigger"
+          id="menu-open-btn"
+          aria-expanded="false"
+          aria-controls="menu-pod"
+          data-cursor="link"
+        >
+          <span id="menu-btn-label" data-i18n="nav.menu">MENU</span>
+          <span class="menu-trigger__plus" aria-hidden="true">+</span>
+        </button>
+
+        <!-- Unpacking Menu Pod (Unfolds Directly from the MENU Button) -->
+        <aside class="menu-pod" id="menu-pod" aria-hidden="true" aria-label="Site navigation">
+          <span class="menu-pod__meta" data-i18n="drawer.label">INDEX // NAVIGATION</span>
+
+          <nav class="menu-pod__nav">
+            <a href="#hero" class="menu-pod__link" data-scroll-to="#hero" data-cursor="link">
+              <span class="js-kinetic" data-i18n="drawer.home">HOME</span>
+              <span class="menu-pod__num">01</span>
+            </a>
+            <a href="#about" class="menu-pod__link" data-scroll-to="#about" data-cursor="link">
+              <span class="js-kinetic" data-i18n="drawer.about">STUDIO</span>
+              <span class="menu-pod__num">02</span>
+            </a>
+            <a href="#projects" class="menu-pod__link" data-scroll-to="#projects" data-cursor="link">
+              <span class="js-kinetic" data-i18n="drawer.work">PROJECTS</span>
+              <span class="menu-pod__num">03</span>
+            </a>
+            <a href="#contact" class="menu-pod__link" data-scroll-to="#contact" data-cursor="link">
+              <span class="js-kinetic" data-i18n="drawer.contact">CONTACT</span>
+              <span class="menu-pod__num">04</span>
+            </a>
+          </nav>
+
+          <div class="menu-pod__foot">
+            <a href="#contact" data-scroll-to="#contact" data-cursor="link" data-i18n="drawer.request">LEAVE REQUEST ↗</a>
+            <a href="privacy.html" data-cursor="link" data-i18n="footer.privacy">PRIVACY</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <main class="site-main" id="main-content">
+    <!-- ==================== SECTION 1: ARCHITECTURAL HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero__top-strip grid-6 js-hero-reveal">
+        <div class="hero__kicker">
+          <span class="lime-chip" data-i18n="hero.chip">INDIE DEV COLLECTIVE</span>
+          <span class="mono-tag" data-i18n="hero.subtag">[ NUXT · VUE · MOTION ]</span>
+        </div>
+        <div class="hero__coords" aria-hidden="true">
+          <div>HQ // SWAZILAND (REMOTE)</div>
+          <div id="pointer-coords">PTR X:0000 Y:0000</div>
+        </div>
+      </div>
+
+      <!-- Original Liquid Orbital QQ Telemetry Geometry (Zero smiley-face clone) -->
+      <div class="hero__orbital-wrap" id="qq-orbital-wrap" aria-hidden="true">
+        <svg class="hero__orbital-svg" id="qq-orbital" viewBox="0 0 640 480" fill="none">
+          <!-- Outer Orbital Ring -->
+          <path class="qq-ring--dashed" id="qq-orbit-outer" d=""/>
+          <!-- Twin Liquid Geometric Q Rings -->
+          <path class="qq-ring" id="qq-ring-left" d=""/>
+          <path class="qq-ring--accent" id="qq-tail-left" d=""/>
+          <path class="qq-ring" id="qq-ring-right" d=""/>
+          <path class="qq-ring--accent" id="qq-tail-right" d=""/>
+          <!-- Dynamic Telemetry Crosshairs + Tracking Cores -->
+          <line class="qq-crosshair" id="qq-cross-lx" x1="178" y1="240" x2="238" y2="240"/>
+          <line class="qq-crosshair" id="qq-cross-ly" x1="208" y1="210" x2="208" y2="270"/>
+          <circle class="qq-core" id="qq-core-left" cx="208" cy="240" r="9"/>
+
+          <line class="qq-crosshair" id="qq-cross-rx" x1="402" y1="240" x2="462" y2="240"/>
+          <line class="qq-crosshair" id="qq-cross-ry" x1="432" y1="210" x2="432" y2="270"/>
+          <circle class="qq-core" id="qq-core-right" cx="432" cy="240" r="9"/>
+        </svg>
+      </div>
+
+      <!-- Wide Geometric Monumental Headline -->
+      <div class="hero__center">
+        <h1 aria-label="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
+          <span class="hero__title-row">
+            <span class="reveal-mask">
+              <span class="reveal-mask__inner js-hero-line">
+                <span class="hero__display js-kinetic" data-i18n="hero.line1">ЦИФРОВЫЕ</span>
+              </span>
+            </span>
+            <span class="reveal-mask">
+              <span class="reveal-mask__inner js-hero-line">
+                <span class="hero__mono-pill" data-i18n="hero.pill">/* быстро и чётко */</span>
+              </span>
+            </span>
+          </span>
+          <span class="hero__title-row">
+            <span class="reveal-mask">
+              <span class="reveal-mask__inner js-hero-line">
+                <span class="hero__display hero__display--outline js-kinetic" data-i18n="hero.line2">СИСТЕМЫ</span>
+              </span>
+            </span>
+            <span class="reveal-mask">
+              <span class="reveal-mask__inner js-hero-line">
+                <span class="hero__display js-kinetic">QQ CORP</span>
+              </span>
+            </span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Bottom Grid Bar -->
+      <div class="hero__footer-grid grid-6 js-hero-reveal">
+        <p class="hero__summary" data-i18n="hero.summary">
+          Проектируем и запускаем быстрые сайты, веб-платформы на Nuxt и опенсорс-инструменты — чистый код без агентского пафоса.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="cta-solid" data-scroll-to="#projects" data-cursor="link" data-magnetic>
+            <span data-i18n="hero.ctaWork">VIEW PROJECTS</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="https://github.com/QQCorporation" target="_blank" rel="noopener noreferrer" class="cta-ghost" data-cursor="link" data-magnetic>
+            <span>GITHUB ORG ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ASYMMETRIC STUDIO & CAPABILITIES ==================== -->
+    <section class="about" id="about">
+      <div class="about__layout grid-6">
+        <div class="about__sidebar js-scroll-reveal">
+          <span class="mono-tag" data-i18n="about.eyebrow">[ 01 // ABOUT THE COLLECTIVE ]</span>
+          <div class="about__terminal">
+            <div><strong>ORG:</strong> QQCorporation</div>
+            <div><strong>STACK:</strong> Nuxt · Vue · TS · GSAP</div>
+            <div><strong>BASE:</strong> Swaziland / Worldwide</div>
+            <div><strong>MODE:</strong> <span data-i18n="about.mode">Shipping real code</span></div>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <p class="about__lead js-scroll-reveal" data-i18n-html="about.lead">
+            Small independent team building <mark>fast web products</mark>, expressive interfaces, and practical platforms without corporate layers.
+          </p>
+
+          <div class="cap-list">
+            <article class="cap-row js-scroll-reveal">
+              <span class="cap-row__num">01 /</span>
+              <h2 class="cap-row__title" data-i18n="cap.1.title">NUXT &amp; VUE PRODUCTS</h2>
+              <p class="cap-row__desc" data-i18n="cap.1.desc">
+                Production websites and web apps with SSR, crisp technical SEO, and instant page transitions.
+              </p>
+            </article>
+
+            <article class="cap-row js-scroll-reveal">
+              <span class="cap-row__num">02 /</span>
+              <h2 class="cap-row__title" data-i18n="cap.2.title">INTERACTION &amp; MOTION</h2>
+              <p class="cap-row__desc" data-i18n="cap.2.desc">
+                Inertial scroll choreography, responsive SVG systems, and tactile UI feedback that feels alive.
+              </p>
+            </article>
+
+            <article class="cap-row js-scroll-reveal">
+              <span class="cap-row__num">03 /</span>
+              <h2 class="cap-row__title" data-i18n="cap.3.title">PLATFORMS &amp; OPEN SOURCE</h2>
+              <p class="cap-row__desc" data-i18n="cap.3.desc">
+                Practical utility portals, resident dashboards, and open educational tools shipped straight to GitHub.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: STAGGERED PROJECT INDEX ==================== -->
+    <section class="projects" id="projects">
+      <div class="projects__header">
+        <div class="projects__heading-group js-scroll-reveal">
+          <span class="mono-tag" data-i18n="projects.eyebrow">[ 02 // SHIPPED &amp; IN PROGRESS ]</span>
+          <h2 class="projects__display js-kinetic" data-i18n="projects.title">WORK INDEX</h2>
+        </div>
+
+        <!-- Original Technical Starburst Orbit Badge -->
+        <a
+          href="https://github.com/QQCorporation"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="orbit-badge js-scroll-reveal"
+          aria-label="Explore QQCorporation on GitHub"
+          data-cursor="star"
+          data-magnetic
+        >
+          <svg class="orbit-badge__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="orbitTextPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+            </defs>
+            <text>
+              <textPath href="#orbitTextPath" startOffset="0%" id="orbit-badge-text">
+                GITHUB ARCHIVE • QQ CORPORATION • ALL REPOS •
+              </textPath>
+            </text>
+          </svg>
+          <!-- Sharp 8-Point Technical Asterisk -->
+          <svg class="orbit-badge__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true">
+            <line x1="24" y1="4" x2="24" y2="44"/>
+            <line x1="4" y1="24" x2="44" y2="24"/>
+            <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/>
+            <line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="projects__grid">
+        <!-- Project 1: Viktoria on Stilts -->
+        <a
+          href="https://viktoriaonstilts.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card js-project-card"
+          data-cursor="project"
+        >
+          <div class="project-card__topbar">
+            <span>01 // VIKTORIAONSTILTS.RU</span>
+            <span class="project-card__status">● LIVE</span>
+          </div>
+          <div class="project-card__media">
+            <img
+              class="project-card__img"
+              src="assets/projects/viktoria.jpg"
+              alt="Viktoria on Stilts — online psychology practice website"
+              loading="lazy"
+              onerror="this.classList.add('is-broken')"
+            >
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__head">
+              <h3 class="project-card__title">VIKTORIA ON STILTS</h3>
+              <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="project-card__desc" data-i18n="proj.viktoria.sub">
+              Online psychology practice with therapy programs, articles, interactive self-tests, and booking.
+            </p>
+            <div class="project-card__tags">
+              <span class="stack-tag">NUXT</span>
+              <span class="stack-tag">VUE 3</span>
+              <span class="stack-tag">SEO / SSR</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 2: Improve Production -->
+        <a
+          href="https://improveprod.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card js-project-card"
+          data-cursor="project"
+        >
+          <div class="project-card__topbar">
+            <span>02 // IMPROVEPROD.RU</span>
+            <span class="project-card__status">● LIVE</span>
+          </div>
+          <div class="project-card__media">
+            <img
+              class="project-card__img"
+              src="assets/projects/improveprod.jpg"
+              alt="Improve Production — AI creative video production website"
+              loading="lazy"
+              onerror="this.classList.add('is-broken')"
+            >
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__head">
+              <h3 class="project-card__title">IMPROVE PRODUCTION</h3>
+              <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="project-card__desc" data-i18n="proj.improve.sub">
+              Cinematic web showcase for an AI creative video production and neural post-production studio.
+            </p>
+            <div class="project-card__tags">
+              <span class="stack-tag">NUXT</span>
+              <span class="stack-tag">AI PRODUCTION</span>
+              <span class="stack-tag">MOTION</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 3: HOA / ТСЖ Portal (In Progress) -->
+        <article class="project-card js-project-card" data-cursor="link">
+          <div class="project-card__topbar">
+            <span>03 // HOA PLATFORM</span>
+            <span class="project-card__status project-card__status--wip" data-i18n="proj.tszh.status">IN PROGRESS</span>
+          </div>
+          <div class="project-card__media">
+            <img
+              class="project-card__img"
+              src="assets/projects/tszh.svg"
+              alt="HOA Portal (ТСЖ) — residential dashboard web platform"
+              loading="lazy"
+              onerror="this.classList.add('is-broken')"
+            >
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__head">
+              <h3 class="project-card__title" data-i18n="proj.tszh.title">HOA PORTAL / ТСЖ</h3>
+              <span class="project-card__arrow" aria-hidden="true">◌</span>
+            </div>
+            <p class="project-card__desc" data-i18n="proj.tszh.sub">
+              Residential community platform for utility meters, billing statements, dispatch tickets, and owner voting.
+            </p>
+            <div class="project-card__tags">
+              <span class="stack-tag">WEB APP</span>
+              <span class="stack-tag">DASHBOARD</span>
+              <span class="stack-tag" data-i18n="proj.tszh.build">BUILD 0.4</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Theory (GitHub Open Source) -->
+        <a
+          href="https://github.com/QQCorporation/Theory"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card js-project-card"
+          data-cursor="project"
+        >
+          <div class="project-card__topbar">
+            <span>04 // GITHUB.COM/QQCORPORATION/THEORY</span>
+            <span class="project-card__status">OPEN SOURCE</span>
+          </div>
+          <div class="project-card__media">
+            <img
+              class="project-card__img"
+              src="assets/projects/theory.svg"
+              alt="QQCorporation Theory — open-source exam knowledge base"
+              loading="lazy"
+              onerror="this.classList.add('is-broken')"
+            >
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__head">
+              <h3 class="project-card__title">THEORY</h3>
+              <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="project-card__desc" data-i18n="proj.theory.sub">
+              Open-source repository with structured exam theory, algorithms, and concise study guides.
+            </p>
+            <div class="project-card__tags">
+              <span class="stack-tag">OPEN SOURCE</span>
+              <span class="stack-tag">KNOWLEDGE BASE</span>
+              <span class="stack-tag">EGE</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: KINETIC TICKER MARQUEE (AUTO-DARK FLIP) ==================== -->
+    <section class="contact-marquee" id="contact-marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="marquee__word" data-i18n="marquee.word1">START A PROJECT</span>
+          <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
+            <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
+            <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+          </svg>
+          <span class="marquee__word marquee__word--outline">QQ CORPORATION</span>
+          <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
+            <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
+            <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+          </svg>
+        </div>
+        <div class="marquee__group">
+          <span class="marquee__word" data-i18n="marquee.word1">START A PROJECT</span>
+          <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
+            <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
+            <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+          </svg>
+          <span class="marquee__word marquee__word--outline">QQ CORPORATION</span>
+          <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
+            <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
+            <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: CONTACT REQUEST FORM & LAUNCHER FOOTER ==================== -->
+    <section class="contact-section" id="contact">
+      <div class="contact__grid grid-6">
+        <div class="contact__info-col">
+          <span class="lime-chip js-scroll-reveal" data-i18n="contact.badge">03 // START A PROJECT</span>
+
+          <h2 class="contact__headline js-kinetic js-scroll-reveal" data-cursor="cta" data-i18n="contact.headline">
+            GOT A WILD IDEA?
+          </h2>
+
+          <p class="contact__lead js-scroll-reveal" data-i18n="contact.lead">
+            Drop a short brief — we will get back with a clear plan, realistic timeline, and zero agency fluff.
+          </p>
+
+          <div class="contact__meta-list js-scroll-reveal">
+            <div class="contact__meta-row">
+              <span class="contact__meta-key" data-i18n="contact.m1.key">FORMAT</span>
+              <span class="contact__meta-val" data-i18n="contact.m1.val">Websites · Nuxt · Platforms</span>
+            </div>
+            <div class="contact__meta-row">
+              <span class="contact__meta-key" data-i18n="contact.m2.key">RESPONSE</span>
+              <span class="contact__meta-val" data-i18n="contact.m2.val">Within 24 hours</span>
+            </div>
+            <div class="contact__meta-row">
+              <span class="contact__meta-key" data-i18n="contact.m3.key">LOCATION</span>
+              <span class="contact__meta-val" data-i18n="contact.m3.val">Remote worldwide</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__form-col js-scroll-reveal">
+          <div class="request-card">
+            <div class="request-card__head">
+              <span class="request-card__title" data-i18n="form.title">LEAVE A REQUEST</span>
+              <span>// DIRECT BRIEF</span>
+            </div>
+
+            <form class="request-form" id="request-form" novalidate>
+              <!-- Anti-spam honeypot (hidden from humans) -->
+              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="field">
+                <span class="field__label" data-i18n="form.scopeLabel">PROJECT TYPE</span>
+                <div class="scope-chips" role="group" aria-label="Project type">
+                  <button type="button" class="scope-chip is-selected" data-scope="website" data-cursor="link" data-i18n="form.s1">WEBSITE</button>
+                  <button type="button" class="scope-chip" data-scope="webapp" data-cursor="link" data-i18n="form.s2">WEB APP</button>
+                  <button type="button" class="scope-chip" data-scope="design" data-cursor="link" data-i18n="form.s3">DESIGN + CODE</button>
+                  <button type="button" class="scope-chip" data-scope="other" data-cursor="link" data-i18n="form.s4">OTHER</button>
+                </div>
+                <div class="scope-estimate" id="scope-estimate" aria-live="polite">
+                  <span class="scope-estimate__time" id="scope-est-time">~7–14 DAYS</span>
+                  <span class="scope-estimate__deliverables" id="scope-est-deliverables">DESIGN · NUXT / STATIC · BASIC SEO</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span class="field__label" data-i18n="form.nameLabel">YOUR NAME</span>
+                  <input
+                    class="field__input"
+                    type="text"
+                    name="name"
+                    required
+                    maxlength="100"
+                    autocomplete="name"
+                    aria-describedby="err-name"
+                    data-i18n-placeholder="form.namePlaceholder"
+                    placeholder="Alex"
+                  >
+                  <span class="field__error" id="err-name" role="alert"></span>
+                </label>
+
+                <label class="field">
+                  <span class="field__label" data-i18n="form.contactLabel">TELEGRAM OR EMAIL</span>
+                  <input
+                    class="field__input"
+                    type="text"
+                    name="contact"
+                    required
+                    maxlength="120"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    aria-describedby="err-contact"
+                    data-i18n-placeholder="form.contactPlaceholder"
+                    placeholder="@username or mail"
+                  >
+                  <span class="field__error" id="err-contact" role="alert"></span>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field__label" data-i18n="form.taskLabel">ABOUT THE TASK</span>
+                <textarea
+                  class="field__input field__textarea"
+                  name="message"
+                  required
+                  maxlength="1500"
+                  aria-describedby="err-message"
+                  data-i18n-placeholder="form.taskPlaceholder"
+                  placeholder="What are we building, rough goals or links..."
+                ></textarea>
+                <span class="field__error" id="err-message" role="alert"></span>
+              </label>
+
+              <!-- 152-FZ Unchecked-by-default Consent Checkbox -->
+              <div class="field">
+                <label class="consent-check" for="consent-checkbox">
+                  <input
+                    class="consent-check__input"
+                    type="checkbox"
+                    id="consent-checkbox"
+                    name="consent"
+                    required
+                    aria-describedby="err-consent"
+                  >
+                  <span class="consent-check__box" aria-hidden="true"></span>
+                  <span class="consent-check__text">
+                    <span data-i18n="form.consentLead">I agree to the processing of personal data in accordance with the</span>
+                    <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="consent-check__link" data-cursor="link" data-i18n="form.consentLink">Privacy Policy</a>
+                  </span>
+                </label>
+                <span class="field__error" id="err-consent" role="alert"></span>
+              </div>
+
+              <div class="form-alert" id="form-alert" role="alert" hidden>
+                <p class="form-alert__text" id="form-alert-text"></p>
+                <button type="button" class="cta-ghost form-alert__copy" id="copy-brief-btn" data-cursor="link" data-i18n="form.copyBrief">
+                  COPY BRIEF
+                </button>
+              </div>
+
+              <button type="submit" class="request-submit" id="request-submit-btn" data-cursor="link" data-magnetic>
+                <span id="request-submit-label" data-i18n="form.submit">SEND REQUEST</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <div class="request-success" id="request-success" aria-live="polite">
+              <span class="request-success__code" id="request-ticket">TICKET #QQ-0000</span>
+              <h3 class="request-success__title" data-i18n="form.okTitle">REQUEST RECEIVED</h3>
+              <p class="request-success__text" data-i18n="form.okText">
+                Thanks — your brief is logged. We will reach out via the contact you left.
+              </p>
+              <button type="button" class="cta-ghost" id="request-reset-btn" data-cursor="link" data-i18n="form.again">
+                SEND ANOTHER
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer grid-6">
+        <div class="footer__links">
+          <a href="#contact" class="footer__link" data-scroll-to="#contact" data-cursor="link" data-i18n="footer.contact">CONTACT</a>
+          <a href="privacy.html" class="footer__link" data-cursor="link" data-i18n="footer.privacy">PRIVACY</a>
+          <span>© 2026 QQ CORPORATION</span>
+        </div>
+
+        <div class="footer__launcher">
+          <div class="launcher-meter">
+            <span class="launcher-meter__label" id="launcher-status" data-i18n="launcher.idle">CHARGE 0/5</span>
+            <div class="launcher-cells" id="launcher-cells" aria-hidden="true">
+              <span class="launcher-cell"></span>
+              <span class="launcher-cell"></span>
+              <span class="launcher-cell"></span>
+              <span class="launcher-cell"></span>
+              <span class="launcher-cell"></span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="launcher-btn"
+            id="launcher-btn"
+            aria-label="Click 5 times to charge laser and launch signal rocket"
+            data-cursor="link"
+            data-magnetic
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+            </svg>
+            <span id="launcher-btn-text" data-i18n="launcher.btn">TAP TO CHARGE</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Non-blocking Laser Beam & Rocket Launch Stage -->
+  <div class="launch-stage" id="launch-stage" aria-hidden="true">
+    <div class="laser-flash" id="laser-flash"></div>
+    <div class="laser-beam" id="laser-beam"></div>
+    <svg class="launch-rocket" id="launch-rocket" viewBox="0 0 48 84" fill="none">
+      <!-- Thruster flame -->
+      <path d="M18 58L24 82L30 58H18Z" fill="#C8FF2E"/>
+      <path d="M21 58L24 72L27 58H21Z" fill="#FFFFFF"/>
+      <!-- Fins -->
+      <path d="M14 42L4 56H15V42H14Z" fill="#C8FF2E"/>
+      <path d="M34 42L44 56H33V42H34Z" fill="#C8FF2E"/>
+      <!-- Body -->
+      <path d="M24 4C16 14 14 28 14 46V58H34V46C34 28 32 14 24 4Z" fill="#F1F2EE" stroke="#0C0E10" stroke-width="2.2"/>
+      <!-- Window -->
+      <circle cx="24" cy="29" r="5.5" fill="#0C0E10" stroke="#C8FF2E" stroke-width="2"/>
+      <!-- Nose Stripe -->
+      <path d="M19.5 14H28.5" stroke="#0C0E10" stroke-width="2"/>
+    </svg>
+    <div class="launch-toast" id="launch-toast" role="status" aria-live="polite" data-i18n="launcher.sent">
+      SIGNAL TRANSMITTED TO ORBIT ✓
+    </div>
+  </div>
+
+  <!-- Architectural Reticle Custom Cursor (Desktop Only) -->
+  <div class="custom-cursor" id="custom-cursor" data-mode="default" aria-hidden="true">
+    <svg class="cursor-reticle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="2" x2="12" y2="8"/>
+      <line x1="12" y1="16" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="8" y2="12"/>
+      <line x1="16" y1="12" x2="22" y2="12"/>
+      <circle cx="12" cy="12" r="2.2" fill="#C8FF2E" stroke="none"/>
+    </svg>
+    <span class="cursor-pill" id="cursor-pill-text" data-i18n="cursor.open">OPEN ↗</span>
+    <svg class="cursor-star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2">
+      <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
+      <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
+    </svg>
+    <span class="cursor-lens"></span>
+  </div>
+
+  <!-- Smart Right-Click Command Menu (Empty Canvas Only; Shift+RMB = Browser Menu) -->
+  <div class="ctx-menu" id="ctx-menu" role="menu" aria-hidden="true">
+    <div class="ctx-menu__header">
+      <span>QQ // QUICK COMMANDS</span>
+      <span>RMB</span>
+    </div>
+    <button type="button" class="ctx-menu__item" data-cmd="go-projects" role="menuitem">
+      <span data-i18n="cmd.projects">Jump to Projects</span>
+      <span class="ctx-menu__kbd">02</span>
+    </button>
+    <button type="button" class="ctx-menu__item" data-cmd="go-contact" role="menuitem">
+      <span data-i18n="cmd.contact">Leave a Request</span>
+      <span class="ctx-menu__kbd">03</span>
+    </button>
+    <div class="ctx-menu__sep" role="separator"></div>
+    <button type="button" class="ctx-menu__item" data-cmd="toggle-theme" role="menuitem">
+      <span data-i18n="cmd.theme">Switch Light / Dark</span>
+      <span class="ctx-menu__kbd">T</span>
+    </button>
+    <button type="button" class="ctx-menu__item" data-cmd="toggle-lang" role="menuitem">
+      <span data-i18n="cmd.lang">Switch Language (RU/EN)</span>
+      <span class="ctx-menu__kbd">L</span>
+    </button>
+    <div class="ctx-menu__sep" role="separator"></div>
+    <button type="button" class="ctx-menu__item" data-cmd="fire-rocket" role="menuitem">
+      <span data-i18n="cmd.rocket">Launch Rocket QQ-01</span>
+      <span class="ctx-menu__kbd">⚡</span>
+    </button>
+    <button type="button" class="ctx-menu__item" data-cmd="open-palette" role="menuitem">
+      <span data-i18n="cmd.palette">Command Search…</span>
+      <span class="ctx-menu__kbd">Ctrl+K</span>
+    </button>
+    <div class="ctx-menu__hint" data-i18n="cmd.hint">Shift + RMB → native browser menu</div>
+  </div>
+
+  <!-- Instant Ctrl+K Command Palette (Raycast-fast) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt">&gt;_</span>
+        <input
+          type="text"
+          class="cmd-input"
+          id="cmd-input"
+          autocomplete="off"
+          data-i18n-placeholder="cmd.searchPlaceholder"
+          placeholder="Type a command..."
+        >
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Local Vendor Libraries -->
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/lenis.min.js"></script>
+
+  <!-- Modular QQCorporation Scripts -->
+  <script defer src="js/i18n-dict.js?v=11"></script>
+  <script defer src="js/text-kinetic.js?v=11"></script>
+  <script defer src="js/i18n.js?v=11"></script>
+  <script defer src="js/theme.js?v=11"></script>
+  <script defer src="js/liquid-qq.js?v=11"></script>
+  <script defer src="js/cursor.js?v=11"></script>
+  <script defer src="js/door-easter-egg.js?v=11"></script>
+  <script defer src="js/power-features.js?v=11"></script>
+  <script defer src="js/preloader.js?v=11"></script>
+  <script defer src="js/main.js?v=11"></script>
+</body>
+</html>

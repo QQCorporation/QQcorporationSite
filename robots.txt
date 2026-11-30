@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /storage/
+Disallow: /send.php
+
+User-agent: Yandex
+Allow: /
+Disallow: /storage/
+Disallow: /send.php
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term /
+Clean-param: gclid&yclid&fbclid&etext /
+
+# TODO: замените https://YOUR_DOMAIN на ваш боевой домен
+Sitemap: https://YOUR_DOMAIN/sitemap.xml
