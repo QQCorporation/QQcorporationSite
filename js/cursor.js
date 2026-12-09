@@ -62,7 +62,10 @@
         requestAnimationFrame(loop);
       })();
     }
+    window.QQ.cursor.reset = function () {
+      setMode('default');
+    };
   }
 
-  window.QQ.cursor = { init: init };
+  window.QQ.cursor = { init: init, reset: function () {} };
 })();

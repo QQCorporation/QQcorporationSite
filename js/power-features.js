@@ -14,10 +14,13 @@
   function scrollToSection(selector) {
     const target = document.querySelector(selector);
     if (!target) return;
+    const headerEl = document.querySelector('.site-header');
+    const offset = selector === '#hero' ? 0 : -(headerEl ? Math.round(headerEl.getBoundingClientRect().height) - 2 : 0);
     if (window.QQ.lenis) {
-      window.QQ.lenis.scrollTo(target, { offset: 0, duration: 1.1 });
+      window.QQ.lenis.scrollTo(target, { offset: offset, duration: 1.1 });
     } else {
-      target.scrollIntoView({ behavior: 'smooth' });
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+      window.scrollTo({ top: top, behavior: 'smooth' });
     }
   }
 
@@ -32,6 +35,9 @@
         break;
       case 'go-projects':
         scrollToSection('#projects');
+        break;
+      case 'go-process':
+        scrollToSection('#process');
         break;
       case 'go-contact':
         scrollToSection('#contact');
@@ -84,7 +90,9 @@
       ctxMenu.setAttribute('aria-hidden', 'true');
     }
 
-    if (ctxMenu) {
+    const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (ctxMenu && supportsFinePointer) {
       document.addEventListener('contextmenu', function (e) {
         if (e.shiftKey) { closeCtx(); return; }
 
@@ -132,7 +140,8 @@
 
     const COMMANDS = [
       { id: 'go-projects', key: 'cmd.projects', kbd: '02' },
-      { id: 'go-contact', key: 'cmd.contact', kbd: '03' },
+      { id: 'go-process', key: 'cmd.process', kbd: '03' },
+      { id: 'go-contact', key: 'cmd.contact', kbd: '04' },
       { id: 'go-about', key: 'cmd.about', kbd: '01' },
       { id: 'go-hero', key: 'cmd.home', kbd: 'TOP' },
       { id: 'toggle-theme', key: 'cmd.theme', kbd: 'THEME' },
@@ -245,38 +254,7 @@
     });
   }
 
-  // ---------- 4. Live Scope Estimate Sync (RU / EN + Chip Clicks) ----------
-  function initScopeEstimate() {
-    const timeEl = document.getElementById('scope-est-time');
-    const descEl = document.getElementById('scope-est-deliverables');
-    const chips = document.querySelectorAll('.scope-chip');
-    if (!timeEl || !descEl || !chips.length) return;
-
-    let currentScope = 'website';
-
-    function renderEstimate() {
-      timeEl.textContent = tr('est.' + currentScope + '.time', '~7–14 DAYS');
-      descEl.textContent = tr('est.' + currentScope + '.desc', 'DESIGN · NUXT · SEO');
-    }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        currentScope = chip.getAttribute('data-scope') || 'website';
-        renderEstimate();
-      });
-    });
-
-    // Re-sync whenever user toggles RU / EN
-    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setTimeout(renderEstimate, 10);
-      });
-    });
-
-    renderEstimate();
-  }
-
-  // ---------- 5. 2px GPU Scroll Progress Bar & Magnetic Buttons ----------
+  // ---------- 4. 2px GPU Scroll Progress Bar & Magnetic Buttons ----------
   function initScrollProgressAndMagnetics() {
     const bar = document.getElementById('scroll-progress');
     if (bar) {
@@ -318,7 +296,6 @@
 
   function init() {
     initContextMenuAndPalette();
-    initScopeEstimate();
     initScrollProgressAndMagnetics();
   }
 

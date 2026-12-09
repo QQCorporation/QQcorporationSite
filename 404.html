@@ -2,21 +2,24 @@
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0C0E10">
+  <meta name="color-scheme" content="light dark">
   <title>404 — Страница не найдена | QQCorporation</title>
+  <meta name="description" content="Запрошенная страница на сайте QQCorporation не найдена. Вернитесь на главную страницу.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=11">
-  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/fonts.css?v=14">
+  <link rel="stylesheet" href="css/tokens.css?v=14">
+  <link rel="stylesheet" href="css/base.css?v=14">
   <style>
     .nf-wrap {
       position: relative;
       z-index: 10;
       min-height: 100svh;
-      padding: 2rem var(--gutter);
+      padding: calc(2rem + var(--safe-top)) calc(var(--gutter) + var(--safe-right)) calc(2rem + var(--safe-bottom)) calc(var(--gutter) + var(--safe-left));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -49,7 +52,9 @@
       margin-top: 0.5rem;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
+      min-height: 48px;
       padding: 0.8rem 1.35rem;
       border-radius: var(--radius-xs);
       background: var(--accent);
@@ -59,6 +64,16 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-ui) ease;
+    }
+    .nf-btn:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nf-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+      }
     }
   </style>
 </head>
@@ -78,8 +93,24 @@
     try {
       if (localStorage.getItem('qq_theme') === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
+        var tm = document.querySelector('meta[name="theme-color"]');
+        if (tm) tm.setAttribute('content', '#F1F2EE');
       }
-      if (localStorage.getItem('qq_lang') === 'en') {
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('qq_lang'); } catch (_) {}
+      var isEn = savedLang === 'en';
+      if (!savedLang) {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        isEn = true;
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i] || '').toLowerCase();
+          if (code.indexOf('ru') === 0 || code.indexOf('be') === 0 || code.indexOf('kk') === 0 || code.indexOf('uk') === 0) {
+            isEn = false;
+            break;
+          }
+        }
+      }
+      if (isEn) {
         document.documentElement.lang = 'en';
         document.title = '404 — Page Not Found | QQCorporation';
         document.getElementById('nf-title').textContent = 'Page Not Found';

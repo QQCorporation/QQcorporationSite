@@ -17,6 +17,14 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
+}
+
+html.is-menu-open,
+html.is-menu-open body {
+  overflow: hidden;
 }
 
 html.lenis,
@@ -67,6 +75,24 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+}
+
+button,
+a,
+[role="button"],
+.consent-check {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 img,
@@ -247,20 +273,80 @@ svg {
 }
 
 /* ==========================================================================
-   Theme Circular Wave Reveal (View Transitions API + Fallback)
+   Theme Optical Wave Ring (Zero-Snapshot GPU Composite, Spam-Safe)
    ========================================================================== */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
+.theme-wave-ring {
+  position: fixed;
   z-index: var(--z-transition);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 0 60px rgba(200, 255, 46, 0.14), 0 0 28px rgba(200, 255, 46, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.01);
+  will-change: transform, opacity;
+}
+
+/* Scroll-Scrubbed 6-Column Obsidian Curtain Behind Content (Zero-Gimmick Auto-Dark) */
+.dark-shutter-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.dark-shutter-bg__col {
+  position: relative;
+  background: var(--obsidian);
+  border-right: 1px solid rgba(241, 242, 238, 0.05);
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+}
+
+.dark-shutter-bg__col:last-child {
+  border-right: none;
+}
+
+/* Soft feathered top transition veil + subtle lime hairline on each rising column */
+.dark-shutter-bg__col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 110px;
+  background: linear-gradient(
+    to top,
+    rgba(12, 14, 16, 0.92) 0%,
+    rgba(12, 14, 16, 0.45) 45%,
+    rgba(12, 14, 16, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.dark-shutter-bg__col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: rgba(200, 255, 46, 0.55);
+  box-shadow: 0 0 12px rgba(200, 255, 46, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .dark-shutter-bg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dark-shutter-bg__col:nth-child(n + 4) {
+    display: none;
+  }
 }
 
 /* Reduced motion: drop movement & looping, keep gentle opacity/color cues */

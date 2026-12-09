@@ -2,11 +2,12 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QQCorporation — Разработка сайтов, Nuxt и веб-платформ</title>
-  <meta name="description" content="QQCorporation — независимый коллектив веб-разработчиков. Создаём быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы под ключ. Оставьте заявку.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>QQCorporation — Сайты под ключ, веб-сервисы и кастомный интерактив</title>
+  <meta name="description" content="QQCorporation — независимая инженерная команда. Проектируем и запускаем сайты под ключ, веб-сервисы, личные кабинеты и интерактивные интерфейсы с передачей кода и прав.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#F1F2EE">
+  <meta name="color-scheme" content="light dark">
 
   <!-- TODO: замените https://YOUR_DOMAIN на ваш боевой домен перед публикацией -->
   <link rel="canonical" href="https://YOUR_DOMAIN/">
@@ -20,23 +21,30 @@
   <meta property="og:site_name" content="QQCorporation">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
-  <meta property="og:description" content="Независимый веб-коллектив. Быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы без лишней воды.">
+  <meta property="og:title" content="QQCorporation — Сайты под ключ, веб-сервисы и кастомный интерактив">
+  <meta property="og:description" content="Независимая инженерная команда. Проектируем и запускаем сайты под ключ, веб-сервисы и интерактивные интерфейсы с передачей кода и прав.">
   <meta property="og:url" content="https://YOUR_DOMAIN/">
   <meta property="og:image" content="https://YOUR_DOMAIN/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="QQCorporation — Цифровые системы, разработка на Nuxt и Vue">
+  <meta property="og:image:alt" content="QQCorporation — Цифровые системы, сайты под ключ и веб-сервисы">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
-  <meta name="twitter:description" content="Независимый веб-коллектив. Быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы.">
+  <meta name="twitter:title" content="QQCorporation — Сайты под ключ, веб-сервисы и кастомный интерактив">
+  <meta name="twitter:description" content="Независимая инженерная команда. Сайты под ключ, веб-сервисы и кастомный интерактив с передачей кода и прав.">
   <meta name="twitter:image" content="https://YOUR_DOMAIN/assets/og-cover.jpg">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
-  <!-- Structured Data (Schema.org JSON-LD — строго по реальным фактам сайта) -->
+  <!-- Preload Critical Above-the-Fold Local WOFF2 Fonts (LCP / CWV) -->
+  <link rel="preload" href="fonts/unbounded-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Structured Data (Schema.org JSON-LD — строго по видимым фактам страницы) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,9 +53,58 @@
         "@type": "Organization",
         "@id": "https://YOUR_DOMAIN/#organization",
         "name": "QQCorporation",
+        "alternateName": "QQ Corp",
         "url": "https://YOUR_DOMAIN/",
-        "logo": "https://YOUR_DOMAIN/assets/favicon.svg",
-        "description": "Независимый коллектив веб-разработчиков. Создаём быстрые сайты на Nuxt и Vue, веб-платформы и интерактивные интерфейсы.",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://YOUR_DOMAIN/#logo",
+          "url": "https://YOUR_DOMAIN/assets/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://YOUR_DOMAIN/assets/og-cover.jpg",
+        "description": "Независимая инженерная команда. Проектируем и запускаем сайты под ключ, фуллстек веб-сервисы и интерактивные интерфейсы с передачей кода и прав.",
+        "knowsAbout": [
+          "Веб-разработка под ключ",
+          "Fullstack",
+          "REST API",
+          "Nuxt",
+          "Vue 3",
+          "TypeScript",
+          "Техническое SEO",
+          "Веб-платформы",
+          "Интерактивные интерфейсы"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Услуги веб-разработки QQCorporation",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Сайты и промо под ключ",
+                "description": "Коммерческие и имиджевые сайты с продуманной структурой, админкой, чистым SEO, аналитикой и быстрой загрузкой."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Интерактив и кинетика",
+                "description": "Нестандартная типографика, авторские анимации, векторная графика и плавный скролл."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Веб-сервисы и Fullstack",
+                "description": "Личные кабинеты, дашборды, API, базы данных, роли и интеграции с CRM, оплатой и Telegram."
+              }
+            }
+          ]
+        },
         "sameAs": [
           "https://github.com/QQCorporation"
         ]
@@ -66,12 +123,20 @@
         "@type": "CollectionPage",
         "@id": "https://YOUR_DOMAIN/#webpage",
         "url": "https://YOUR_DOMAIN/",
-        "name": "QQCorporation — Разработка сайтов, Nuxt и веб-платформ",
+        "name": "QQCorporation — Сайты под ключ, веб-сервисы и кастомный интерактив",
+        "description": "Независимая инженерная команда. Проектируем и запускаем сайты под ключ, веб-сервисы, личные кабинеты и интерактивные интерфейсы с передачей кода и прав.",
+        "inLanguage": "ru",
         "isPartOf": {
           "@id": "https://YOUR_DOMAIN/#website"
         },
         "about": {
           "@id": "https://YOUR_DOMAIN/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://YOUR_DOMAIN/assets/og-cover.jpg",
+          "width": 1200,
+          "height": 630
         },
         "mainEntity": {
           "@type": "ItemList",
@@ -84,7 +149,7 @@
                 "@type": "CreativeWork",
                 "name": "Viktoria on Stilts",
                 "url": "https://viktoriaonstilts.ru/",
-                "description": "Сайт онлайн-психолога на Nuxt с направлениями терапии, статьями, тестами и онлайн-записью."
+                "description": "Сайт онлайн-психолога с направлениями терапии, статьями, интерактивными тестами и онлайн-записью."
               }
             },
             {
@@ -94,17 +159,17 @@
                 "@type": "CreativeWork",
                 "name": "Improve Production",
                 "url": "https://improveprod.ru/",
-                "description": "Сайт креативного ИИ-продакшна, нейромонтажа и рекламного видео на Nuxt."
+                "description": "Имиджевый сайт креативного ИИ-продакшна, нейромонтажа и рекламного видео для брендов."
               }
             },
             {
               "@type": "ListItem",
               "position": 3,
               "item": {
-                "@type": "SoftwareSourceCode",
-                "name": "Theory",
-                "codeRepository": "https://github.com/QQCorporation/Theory",
-                "description": "Открытая база знаний и структурированная теория для подготовки к ЕГЭ."
+                "@type": "WebApplication",
+                "name": "Портал ТСЖ",
+                "applicationCategory": "BusinessApplication",
+                "description": "Фуллстек веб-платформа с ролями жильцов и правления: передача счётчиков, квитанции, тикеты диспетчерской, REST API и голосования ОСС (сборка 0.4)."
               }
             }
           ]
@@ -114,18 +179,16 @@
   }
   </script>
 
-  <!-- Original Typography: Unbounded (Cyrillic+Latin Wide Geometric) + JetBrains Mono + Geist -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,500;0,600;0,700;1,600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/tokens.css?v=11">
-  <link rel="stylesheet" href="css/base.css?v=11">
-  <link rel="stylesheet" href="css/sections.css?v=11">
-  <link rel="stylesheet" href="css/overlays.css?v=11">
+  <!-- Self-hosted WOFF2 Typography: Unbounded + JetBrains Mono + Geist + Inter -->
+  <link rel="stylesheet" href="css/fonts.css?v=38">
+  <link rel="stylesheet" href="css/tokens.css?v=38">
+  <link rel="stylesheet" href="css/base.css?v=38">
+  <link rel="stylesheet" href="css/sections.css?v=38">
+  <link rel="stylesheet" href="css/overlays.css?v=38">
+  <noscript><style>.preloader{display:none!important;}</style></noscript>
 </head>
 <body>
-  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Перейти к основному контенту</a>
   <!-- Persistent 6-Column (3-Column Mobile) Blueprint Grid -->
   <div class="bg-grid" aria-hidden="true">
     <div class="bg-grid__col"></div>
@@ -159,11 +222,20 @@
   </div>
 
   <!-- Full-Width Telemetry Navigation Rail -->
-  <header class="site-header">
+  <header class="site-header is-over-hero" id="site-header">
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <a href="#hero" class="brand-mark" data-cursor="link" data-scroll-to="#hero">
-      <span class="brand-mark__badge">QQ</span>
-      <span class="brand-mark__name">QQ CORPORATION</span>
+    <a href="#hero" class="brand-mark" data-cursor="link" data-scroll-to="#hero" aria-label="QQ Corporation">
+      <span class="brand-mark__badge" aria-hidden="true">
+        <svg class="brand-mark__svg" viewBox="0 0 72 38" fill="none">
+          <ellipse class="brand-qq__ring" cx="21" cy="18" rx="11" ry="10.2"/>
+          <polygon class="brand-qq__tail" points="21.5,21.5 27.2,21.5 34.5,33 28.8,33"/>
+          <circle class="brand-qq__dot" cx="21" cy="18" r="2.1"/>
+          <ellipse class="brand-qq__ring" cx="51" cy="18" rx="11" ry="10.2"/>
+          <polygon class="brand-qq__tail" points="51.5,21.5 57.2,21.5 64.5,33 58.8,33"/>
+          <circle class="brand-qq__dot" cx="51" cy="18" r="2.1"/>
+        </svg>
+      </span>
+      <span class="brand-mark__name">CORPORATION</span>
     </a>
 
     <div class="header-controls">
@@ -198,36 +270,35 @@
           aria-controls="menu-pod"
           data-cursor="link"
         >
-          <span id="menu-btn-label" data-i18n="nav.menu">MENU</span>
+          <span id="menu-btn-label" data-i18n="nav.menu">МЕНЮ</span>
           <span class="menu-trigger__plus" aria-hidden="true">+</span>
         </button>
 
         <!-- Unpacking Menu Pod (Unfolds Directly from the MENU Button) -->
-        <aside class="menu-pod" id="menu-pod" aria-hidden="true" aria-label="Site navigation">
-          <span class="menu-pod__meta" data-i18n="drawer.label">INDEX // NAVIGATION</span>
+        <aside class="menu-pod" id="menu-pod" aria-hidden="true" aria-label="Навигация по сайту">
+          <span class="menu-pod__meta" data-i18n="drawer.label">ИНДЕКС // НАВИГАЦИЯ</span>
 
           <nav class="menu-pod__nav">
             <a href="#hero" class="menu-pod__link" data-scroll-to="#hero" data-cursor="link">
-              <span class="js-kinetic" data-i18n="drawer.home">HOME</span>
+              <span class="menu-pod__label" data-i18n="drawer.home">ГЛАВНАЯ</span>
               <span class="menu-pod__num">01</span>
             </a>
             <a href="#about" class="menu-pod__link" data-scroll-to="#about" data-cursor="link">
-              <span class="js-kinetic" data-i18n="drawer.about">STUDIO</span>
+              <span class="menu-pod__label" data-i18n="drawer.about">О НАС</span>
               <span class="menu-pod__num">02</span>
             </a>
             <a href="#projects" class="menu-pod__link" data-scroll-to="#projects" data-cursor="link">
-              <span class="js-kinetic" data-i18n="drawer.work">PROJECTS</span>
+              <span class="menu-pod__label" data-i18n="drawer.work">ПРОЕКТЫ</span>
               <span class="menu-pod__num">03</span>
             </a>
             <a href="#contact" class="menu-pod__link" data-scroll-to="#contact" data-cursor="link">
-              <span class="js-kinetic" data-i18n="drawer.contact">CONTACT</span>
+              <span class="menu-pod__label" data-i18n="drawer.contact">КОНТАКТЫ</span>
               <span class="menu-pod__num">04</span>
             </a>
           </nav>
 
           <div class="menu-pod__foot">
-            <a href="#contact" data-scroll-to="#contact" data-cursor="link" data-i18n="drawer.request">LEAVE REQUEST ↗</a>
-            <a href="privacy.html" data-cursor="link" data-i18n="footer.privacy">PRIVACY</a>
+            <a href="#contact" data-scroll-to="#contact" data-cursor="link" data-i18n="drawer.request">ОСТАВИТЬ ЗАЯВКУ ↗</a>
           </div>
         </aside>
       </div>
@@ -237,20 +308,58 @@
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
 
   <main class="site-main" id="main-content">
-    <!-- ==================== SECTION 1: ARCHITECTURAL HERO ==================== -->
+    <!-- ==================== SECTION 1: ARCHITECTURAL HERO (TWO-DIMENSION RIFT) ==================== -->
     <section class="hero" id="hero">
-      <div class="hero__top-strip grid-6 js-hero-reveal">
-        <div class="hero__kicker">
-          <span class="lime-chip" data-i18n="hero.chip">INDIE DEV COLLECTIVE</span>
-          <span class="mono-tag" data-i18n="hero.subtag">[ NUXT · VUE · MOTION ]</span>
-        </div>
-        <div class="hero__coords" aria-hidden="true">
-          <div>HQ // SWAZILAND (REMOTE)</div>
-          <div id="pointer-coords">PTR X:0000 Y:0000</div>
+      <!-- Right Dimension: Obsidian Fracture Background + Dark Blueprint Grid -->
+      <div class="hero__rift-curtain" id="hero-rift-curtain" aria-hidden="true">
+        <div class="hero__rift-bg">
+          <div class="hero__rift-grid">
+            <div class="hero__rift-col"></div>
+            <div class="hero__rift-col"></div>
+            <div class="hero__rift-col"></div>
+            <div class="hero__rift-col"></div>
+            <div class="hero__rift-col"></div>
+            <div class="hero__rift-col"></div>
+          </div>
+          <div class="hero__rift-glow"></div>
         </div>
       </div>
 
-      <!-- Original Liquid Orbital QQ Telemetry Geometry (Zero smiley-face clone) -->
+      <!-- Jagged Acid-Lime Dimensional Fracture Edge (Flows Seamlessly into Lower Tail) -->
+      <svg class="hero__rift-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline
+          class="hero__rift-line hero__rift-line--ghost"
+          points="57,0 57,15 52.5,24 56.5,29 51,46 55.5,51 49.5,68 52.5,73 49,82 49,100"
+          vector-effect="non-scaling-stroke"
+        />
+        <polyline
+          class="hero__rift-line hero__rift-line--main"
+          points="57,0 57,15 52.5,24 56.5,29 51,46 55.5,51 49.5,68 52.5,73 49,82 49,100"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+
+      <!-- Smoothly Tapering & Scroll-Gliding Lower Tail of the Dark Dimension -->
+      <div class="hero__rift-tail" id="hero-rift-tail" aria-hidden="true">
+        <div class="hero__rift-tail-bg"></div>
+        <svg class="hero__rift-tail-edge" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="riftTailLimeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C8FF2E" stop-opacity="1"/>
+              <stop offset="55%" stop-color="#C8FF2E" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#C8FF2E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polyline
+            class="hero__rift-tail-line"
+            points="49,0 49,14 67,36 64,46 100,100"
+            stroke="url(#riftTailLimeGrad)"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+
+      <!-- Original Liquid Orbital QQ Telemetry Geometry (Lives in Right Dark Dimension) -->
       <div class="hero__orbital-wrap" id="qq-orbital-wrap" aria-hidden="true">
         <svg class="hero__orbital-svg" id="qq-orbital" viewBox="0 0 640 480" fill="none">
           <!-- Outer Orbital Ring -->
@@ -271,48 +380,154 @@
         </svg>
       </div>
 
-      <!-- Wide Geometric Monumental Headline -->
-      <div class="hero__center">
-        <h1 aria-label="QQCorporation — Разработка сайтов, Nuxt и веб-платформ">
-          <span class="hero__title-row">
-            <span class="reveal-mask">
-              <span class="reveal-mask__inner js-hero-line">
-                <span class="hero__display js-kinetic" data-i18n="hero.line1">ЦИФРОВЫЕ</span>
+      <!-- Top Telemetry Strip (Above Rift Layers for Full Contrast) -->
+      <div class="hero__top-strip grid-6 js-hero-reveal">
+        <div class="hero__kicker">
+          <span class="lime-chip" data-i18n="hero.chip">ИНДИ-ДЕВ КОЛЛЕКТИВ</span>
+        </div>
+        <div class="hero__coords" aria-hidden="true">
+          <div>UTC+3 // WORLDWIDE REMOTE</div>
+          <div id="pointer-coords">PTR X:0000 Y:0000</div>
+        </div>
+      </div>
+
+      <!-- Primary Monumental Centerpiece (Light Dimension Side) -->
+      <div class="hero__center hero__center--light">
+        <h1 class="hero__headline" aria-label="QQ Corporation — Цифровые системы">
+          <span class="hero__brand-row">
+            <!-- Giant Uppercase QQ Monogram (V3 Letters inside V1 Blueprint Frame) -->
+            <span class="hero__left-stack">
+              <span class="reveal-mask hero__qq-mask">
+                <span class="reveal-mask__inner js-hero-line">
+                  <span class="hero__qq-frame" aria-hidden="true">
+                    <svg class="hero__qq-svg" viewBox="0 0 430 218" fill="none">
+                      <!-- Corner Crosshairs -->
+                      <g class="qq-frame__cross">
+                        <line x1="12" y1="22" x2="24" y2="22"/><line x1="18" y1="16" x2="18" y2="28"/>
+                        <line x1="406" y1="196" x2="418" y2="196"/><line x1="412" y1="190" x2="412" y2="202"/>
+                      </g>
+                      <!-- Thin Perimeter Hairlines (4 independent CAD rails) -->
+                      <line class="qq-frame__hairline" x1="26" y1="22" x2="192" y2="22"/>
+                      <line class="qq-frame__hairline" x1="18" y1="30" x2="18" y2="116"/>
+                      <line class="qq-frame__hairline" x1="206" y1="196" x2="404" y2="196"/>
+                      <line class="qq-frame__hairline" x1="412" y1="96" x2="412" y2="188"/>
+                      <!-- Bold Stepped Acid-Lime Brackets (V1 Signature) -->
+                      <path class="qq-frame__bracket" d="M188 22L200 12H416V98L406 106V22H188Z"/>
+                      <path class="qq-frame__bracket" d="M14 114L24 106V194H212L200 204H14V114Z"/>
+                      <!-- Giant Sculptural Uppercase Q #1 -->
+                      <ellipse class="qq-mono__ring" cx="124" cy="105" rx="61" ry="57"/>
+                      <polygon class="qq-mono__tail" points="126,125 156,125 198,189 168,189"/>
+                      <g class="qq-mono__reticle" id="qq-mono-reticle-l">
+                        <g class="qq-mono__reticle-inner" data-cx="124" data-cy="105">
+                          <circle class="qq-mono__reticle-ring" cx="124" cy="105" r="11"/>
+                          <line x1="104" y1="105" x2="144" y2="105"/>
+                          <line x1="124" y1="85" x2="124" y2="125"/>
+                          <circle class="qq-mono__reticle-dot" cx="124" cy="105" r="2.5"/>
+                        </g>
+                      </g>
+                      <!-- Giant Sculptural Uppercase Q #2 -->
+                      <ellipse class="qq-mono__ring" cx="306" cy="105" rx="61" ry="57"/>
+                      <polygon class="qq-mono__tail" points="308,125 338,125 380,189 350,189"/>
+                      <g class="qq-mono__reticle" id="qq-mono-reticle-r">
+                        <g class="qq-mono__reticle-inner" data-cx="306" data-cy="105">
+                          <circle class="qq-mono__reticle-ring" cx="306" cy="105" r="11"/>
+                          <line x1="286" y1="105" x2="326" y2="105"/>
+                          <line x1="306" y1="85" x2="306" y2="125"/>
+                          <circle class="qq-mono__reticle-dot" cx="306" cy="105" r="2.5"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+              </span>
+
+              <!-- V1 Lime Rule + Subordinate Subtitle Below QQ -->
+              <span class="reveal-mask hero__sub-mask">
+                <span class="reveal-mask__inner js-hero-line">
+                  <span class="hero__subline">
+                    <span class="hero__subline-bar" aria-hidden="true"></span>
+                    <span class="hero__subtitle js-kinetic" data-i18n="hero.subtitle">ЦИФРОВЫЕ СИСТЕМЫ</span>
+                  </span>
+                </span>
               </span>
             </span>
-            <span class="reveal-mask">
-              <span class="reveal-mask__inner js-hero-line">
-                <span class="hero__mono-pill" data-i18n="hero.pill">/* быстро и чётко */</span>
-              </span>
-            </span>
-          </span>
-          <span class="hero__title-row">
-            <span class="reveal-mask">
-              <span class="reveal-mask__inner js-hero-line">
-                <span class="hero__display hero__display--outline js-kinetic" data-i18n="hero.line2">СИСТЕМЫ</span>
-              </span>
-            </span>
-            <span class="reveal-mask">
-              <span class="reveal-mask__inner js-hero-line">
-                <span class="hero__display js-kinetic">QQ CORP</span>
+
+            <!-- V3 Solid/Outline CORPORATION Crossing into Right Dimension -->
+            <span class="hero__corp-wrap js-hero-corp" aria-hidden="true">
+              <span class="hero__corp">
+                <span class="corp-ch">C</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">R</span><span class="corp-ch">P</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">R</span><span class="corp-ch corp-ch--outline">A</span><span class="corp-ch">T</span><span class="corp-ch corp-ch--outline">I</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">N</span>
               </span>
             </span>
           </span>
         </h1>
       </div>
 
+      <!-- Mirrored Dark-Dimension Headline Layer (Pixel-Locked Clip Across the Jagged Rift) -->
+      <div class="hero__rift-mirror" aria-hidden="true">
+        <div class="hero__top-strip grid-6 hero__mirror-spacer">
+          <div class="hero__kicker">
+            <span class="lime-chip" data-i18n="hero.chip">ИНДИ-ДЕВ КОЛЛЕКТИВ</span>
+          </div>
+          <div class="hero__coords">
+            <div>UTC+3 // WORLDWIDE REMOTE</div>
+            <div>PTR X:0000 Y:0000</div>
+          </div>
+        </div>
+
+        <div class="hero__center hero__center--dark">
+          <div class="hero__headline">
+            <span class="hero__brand-row">
+              <span class="hero__left-stack hero__mirror-spacer">
+                <span class="reveal-mask hero__qq-mask">
+                  <span class="reveal-mask__inner">
+                    <span class="hero__qq-frame">
+                      <svg class="hero__qq-svg" viewBox="0 0 430 218" fill="none"></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="reveal-mask hero__sub-mask">
+                  <span class="reveal-mask__inner">
+                    <span class="hero__subline">
+                      <span class="hero__subline-bar"></span>
+                      <span class="hero__subtitle" data-i18n="hero.subtitle">ЦИФРОВЫЕ СИСТЕМЫ</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+
+              <span class="hero__corp-wrap js-hero-corp">
+                <span class="hero__corp hero__corp--dark">
+                  <span class="corp-ch">C</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">R</span><span class="corp-ch">P</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">R</span><span class="corp-ch corp-ch--outline">A</span><span class="corp-ch">T</span><span class="corp-ch corp-ch--outline">I</span><span class="corp-ch corp-ch--outline">O</span><span class="corp-ch">N</span>
+                </span>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero__footer-grid grid-6 hero__mirror-spacer">
+          <p class="hero__summary" data-i18n="hero.summary">
+            Проектируем и разрабатываем быстрые сайты под ключ, веб-сервисы и нестандартные интерфейсы. Берём на себя дизайн, фронтенд, бэкенд, аналитику и запуск — с передачей исходного кода и прав.
+          </p>
+          <div class="hero__actions">
+            <span class="cta-solid"><span data-i18n="hero.ctaWork">СМОТРЕТЬ ПРОЕКТЫ</span><span>↓</span></span>
+            <span class="cta-ghost"><span data-i18n="hero.ctaDiscuss">ОБСУДИТЬ ПРОЕКТ</span><span>→</span></span>
+          </div>
+        </div>
+      </div>
+
       <!-- Bottom Grid Bar -->
       <div class="hero__footer-grid grid-6 js-hero-reveal">
         <p class="hero__summary" data-i18n="hero.summary">
-          Проектируем и запускаем быстрые сайты, веб-платформы на Nuxt и опенсорс-инструменты — чистый код без агентского пафоса.
+          Проектируем и разрабатываем быстрые сайты под ключ, веб-сервисы и нестандартные интерфейсы. Берём на себя дизайн, фронтенд, бэкенд, аналитику и запуск — с передачей исходного кода и прав.
         </p>
         <div class="hero__actions">
-          <a href="#projects" class="cta-solid" data-scroll-to="#projects" data-cursor="link" data-magnetic>
-            <span data-i18n="hero.ctaWork">VIEW PROJECTS</span>
+          <a href="#projects" class="cta-solid hero__cta-primary" data-scroll-to="#projects" data-cursor="link" data-magnetic>
+            <span data-i18n="hero.ctaWork">СМОТРЕТЬ ПРОЕКТЫ</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <a href="https://github.com/QQCorporation" target="_blank" rel="noopener noreferrer" class="cta-ghost" data-cursor="link" data-magnetic>
-            <span>GITHUB ORG ↗</span>
+          <a href="#contact" class="cta-ghost hero__cta-secondary" data-scroll-to="#contact" data-cursor="link" data-magnetic>
+            <span data-i18n="hero.ctaDiscuss">ОБСУДИТЬ ПРОЕКТ</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -322,42 +537,42 @@
     <section class="about" id="about">
       <div class="about__layout grid-6">
         <div class="about__sidebar js-scroll-reveal">
-          <span class="mono-tag" data-i18n="about.eyebrow">[ 01 // ABOUT THE COLLECTIVE ]</span>
+          <span class="mono-tag" data-i18n="about.eyebrow">[ 01 // О КОЛЛЕКТИВЕ ]</span>
           <div class="about__terminal">
             <div><strong>ORG:</strong> QQCorporation</div>
-            <div><strong>STACK:</strong> Nuxt · Vue · TS · GSAP</div>
-            <div><strong>BASE:</strong> Swaziland / Worldwide</div>
-            <div><strong>MODE:</strong> <span data-i18n="about.mode">Shipping real code</span></div>
+            <div><strong>STACK:</strong> Fullstack · Web · Motion · API</div>
+            <div><strong>ZONE:</strong> UTC+3 / Remote Worldwide</div>
+            <div><strong>TERMS:</strong> <span data-i18n="about.mode">Договор · NDA · Полные права</span></div>
           </div>
         </div>
 
         <div class="about__content">
-          <p class="about__lead js-scroll-reveal" data-i18n-html="about.lead">
-            Small independent team building <mark>fast web products</mark>, expressive interfaces, and practical platforms without corporate layers.
-          </p>
+          <h2 class="about__lead js-scroll-reveal" data-i18n-html="about.lead">
+            Независимая инженерная команда — создаём <mark>быстрые веб-продукты</mark>, сервисы и живые интерфейсы под ключ.
+          </h2>
 
           <div class="cap-list">
             <article class="cap-row js-scroll-reveal">
               <span class="cap-row__num">01 /</span>
-              <h2 class="cap-row__title" data-i18n="cap.1.title">NUXT &amp; VUE PRODUCTS</h2>
+              <h3 class="cap-row__title" data-i18n="cap.1.title">САЙТЫ И ПРОМО ПОД КЛЮЧ</h3>
               <p class="cap-row__desc" data-i18n="cap.1.desc">
-                Production websites and web apps with SSR, crisp technical SEO, and instant page transitions.
+                Коммерческие и имиджевые сайты с продуманной структурой, админкой, чистым SEO, аналитикой и быстрой загрузкой на телефонах.
               </p>
             </article>
 
             <article class="cap-row js-scroll-reveal">
               <span class="cap-row__num">02 /</span>
-              <h2 class="cap-row__title" data-i18n="cap.2.title">INTERACTION &amp; MOTION</h2>
+              <h3 class="cap-row__title" data-i18n="cap.2.title">ИНТЕРАКТИВ И КИНЕТИКА</h3>
               <p class="cap-row__desc" data-i18n="cap.2.desc">
-                Inertial scroll choreography, responsive SVG systems, and tactile UI feedback that feels alive.
+                Нестандартная типографика, авторские анимации, векторная графика и плавный скролл, которые запоминаются с первого экрана.
               </p>
             </article>
 
             <article class="cap-row js-scroll-reveal">
               <span class="cap-row__num">03 /</span>
-              <h2 class="cap-row__title" data-i18n="cap.3.title">PLATFORMS &amp; OPEN SOURCE</h2>
+              <h3 class="cap-row__title" data-i18n="cap.3.title">ВЕБ-СЕРВИСЫ И FULLSTACK</h3>
               <p class="cap-row__desc" data-i18n="cap.3.desc">
-                Practical utility portals, resident dashboards, and open educational tools shipped straight to GitHub.
+                Личные кабинеты, дашборды, API, базы данных, роли и интеграции с CRM, оплатой и Telegram — от архитектуры до запуска.
               </p>
             </article>
           </div>
@@ -369,8 +584,8 @@
     <section class="projects" id="projects">
       <div class="projects__header">
         <div class="projects__heading-group js-scroll-reveal">
-          <span class="mono-tag" data-i18n="projects.eyebrow">[ 02 // SHIPPED &amp; IN PROGRESS ]</span>
-          <h2 class="projects__display js-kinetic" data-i18n="projects.title">WORK INDEX</h2>
+          <span class="mono-tag" data-i18n="projects.eyebrow">[ 02 // ЗАПУЩЕНО И В РАБОТЕ ]</span>
+          <h2 class="projects__display js-kinetic" data-i18n="projects.title">АРХИВ РАБОТ</h2>
         </div>
 
         <!-- Original Technical Starburst Orbit Badge -->
@@ -379,7 +594,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="orbit-badge js-scroll-reveal"
-          aria-label="Explore QQCorporation on GitHub"
+          aria-label="Открыть репозитории QQCorporation на GitHub"
           data-cursor="star"
           data-magnetic
         >
@@ -389,7 +604,7 @@
             </defs>
             <text>
               <textPath href="#orbitTextPath" startOffset="0%" id="orbit-badge-text">
-                GITHUB ARCHIVE • QQ CORPORATION • ALL REPOS •
+                ВСЕ РЕПОЗИТОРИИ • QQ CORPORATION • GITHUB • 
               </textPath>
             </text>
           </svg>
@@ -410,6 +625,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="project-card js-project-card"
+          data-case="viktoria"
           data-cursor="project"
         >
           <div class="project-card__topbar">
@@ -417,13 +633,19 @@
             <span class="project-card__status">● LIVE</span>
           </div>
           <div class="project-card__media">
-            <img
-              class="project-card__img"
-              src="assets/projects/viktoria.jpg"
-              alt="Viktoria on Stilts — online psychology practice website"
-              loading="lazy"
-              onerror="this.classList.add('is-broken')"
-            >
+            <picture>
+              <source srcset="assets/projects/viktoria.webp" type="image/webp">
+              <img
+                class="project-card__img"
+                src="assets/projects/viktoria.jpg"
+                alt="Viktoria on Stilts — сайт онлайн-психолога на Nuxt и Vue"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                onerror="this.classList.add('is-broken')"
+              >
+            </picture>
           </div>
           <div class="project-card__body">
             <div class="project-card__head">
@@ -431,7 +653,7 @@
               <span class="project-card__arrow" aria-hidden="true">↗</span>
             </div>
             <p class="project-card__desc" data-i18n="proj.viktoria.sub">
-              Online psychology practice with therapy programs, articles, interactive self-tests, and booking.
+              Сайт онлайн-психолога с направлениями терапии, статьями, тестами и записью на консультации.
             </p>
             <div class="project-card__tags">
               <span class="stack-tag">NUXT</span>
@@ -447,6 +669,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="project-card js-project-card"
+          data-case="improve"
           data-cursor="project"
         >
           <div class="project-card__topbar">
@@ -454,13 +677,19 @@
             <span class="project-card__status">● LIVE</span>
           </div>
           <div class="project-card__media">
-            <img
-              class="project-card__img"
-              src="assets/projects/improveprod.jpg"
-              alt="Improve Production — AI creative video production website"
-              loading="lazy"
-              onerror="this.classList.add('is-broken')"
-            >
+            <picture>
+              <source srcset="assets/projects/improveprod.webp" type="image/webp">
+              <img
+                class="project-card__img"
+                src="assets/projects/improveprod.jpg"
+                alt="Improve Production — сайт креативного ИИ-продакшна и видеомонтажа"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                onerror="this.classList.add('is-broken')"
+              >
+            </picture>
           </div>
           <div class="project-card__body">
             <div class="project-card__head">
@@ -468,7 +697,7 @@
               <span class="project-card__arrow" aria-hidden="true">↗</span>
             </div>
             <p class="project-card__desc" data-i18n="proj.improve.sub">
-              Cinematic web showcase for an AI creative video production and neural post-production studio.
+              Имиджевый сайт креативного ИИ-продакшна, нейромонтажа и рекламного видео для брендов.
             </p>
             <div class="project-card__tags">
               <span class="stack-tag">NUXT</span>
@@ -478,73 +707,121 @@
           </div>
         </a>
 
-        <!-- Project 3: HOA / ТСЖ Portal (In Progress) -->
-        <article class="project-card js-project-card" data-cursor="link">
-          <div class="project-card__topbar">
-            <span>03 // HOA PLATFORM</span>
-            <span class="project-card__status project-card__status--wip" data-i18n="proj.tszh.status">IN PROGRESS</span>
-          </div>
-          <div class="project-card__media">
-            <img
-              class="project-card__img"
-              src="assets/projects/tszh.svg"
-              alt="HOA Portal (ТСЖ) — residential dashboard web platform"
-              loading="lazy"
-              onerror="this.classList.add('is-broken')"
-            >
-          </div>
-          <div class="project-card__body">
-            <div class="project-card__head">
-              <h3 class="project-card__title" data-i18n="proj.tszh.title">HOA PORTAL / ТСЖ</h3>
-              <span class="project-card__arrow" aria-hidden="true">◌</span>
-            </div>
-            <p class="project-card__desc" data-i18n="proj.tszh.sub">
-              Residential community platform for utility meters, billing statements, dispatch tickets, and owner voting.
-            </p>
-            <div class="project-card__tags">
-              <span class="stack-tag">WEB APP</span>
-              <span class="stack-tag">DASHBOARD</span>
-              <span class="stack-tag" data-i18n="proj.tszh.build">BUILD 0.4</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: Theory (GitHub Open Source) -->
-        <a
-          href="https://github.com/QQCorporation/Theory"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-card js-project-card"
+        <!-- Project 3: Featured Full-Width Web Application Showcase (HOA / Residential Portal) -->
+        <button
+          type="button"
+          class="project-card project-card--btn project-card--featured js-project-card"
+          data-case="tszh"
           data-cursor="project"
         >
           <div class="project-card__topbar">
-            <span>04 // GITHUB.COM/QQCORPORATION/THEORY</span>
-            <span class="project-card__status">OPEN SOURCE</span>
+            <span>03 // WEB PLATFORM · HOA PORTAL</span>
+            <span class="project-card__status project-card__status--wip" data-i18n="proj.tszh.status">В РАБОТЕ</span>
           </div>
-          <div class="project-card__media">
-            <img
-              class="project-card__img"
-              src="assets/projects/theory.svg"
-              alt="QQCorporation Theory — open-source exam knowledge base"
-              loading="lazy"
-              onerror="this.classList.add('is-broken')"
-            >
-          </div>
-          <div class="project-card__body">
-            <div class="project-card__head">
-              <h3 class="project-card__title">THEORY</h3>
-              <span class="project-card__arrow" aria-hidden="true">↗</span>
+          <div class="project-card__featured-inner">
+            <div class="project-card__media">
+              <img
+                class="project-card__img"
+                src="assets/projects/tszh.svg?v=38"
+                alt="Residential web platform and tenant dashboard interface"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                onerror="this.classList.add('is-broken')"
+              >
             </div>
-            <p class="project-card__desc" data-i18n="proj.theory.sub">
-              Open-source repository with structured exam theory, algorithms, and concise study guides.
-            </p>
-            <div class="project-card__tags">
-              <span class="stack-tag">OPEN SOURCE</span>
-              <span class="stack-tag">KNOWLEDGE BASE</span>
-              <span class="stack-tag">EGE</span>
+            <div class="project-card__body">
+              <div class="project-card__head">
+                <h3 class="project-card__title" data-i18n="proj.tszh.title">ПОРТАЛ ТСЖ</h3>
+                <span class="project-card__arrow" aria-hidden="true">+</span>
+              </div>
+              <p class="project-card__desc" data-i18n="proj.tszh.sub">
+                Веб-платформа с ролями жильцов и правления: передача счётчиков, квитанции, тикеты диспетчерской, API и голосования ОСС.
+              </p>
+              <div class="project-card__tags">
+                <span class="stack-tag">FULLSTACK</span>
+                <span class="stack-tag">ROLE AUTH</span>
+                <span class="stack-tag">REST API</span>
+                <span class="stack-tag" data-i18n="proj.tszh.build">СБОРКА 0.4</span>
+              </div>
             </div>
           </div>
-        </a>
+        </button>
+      </div>
+
+      <!-- Compact Open Source / Lab Bar (Separate from Commercial Showcase) -->
+      <div class="projects__oss-strip js-scroll-reveal">
+        <span class="mono-tag" data-i18n="projects.ossLabel">// OPEN SOURCE &amp; R&amp;D</span>
+        <div class="projects__oss-links">
+          <a href="https://github.com/QQCorporation/Theory" target="_blank" rel="noopener noreferrer" class="projects__oss-link" data-cursor="link">
+            <span>QQCorporation / Theory</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/QQCorporation" target="_blank" rel="noopener noreferrer" class="projects__oss-link" data-cursor="link">
+            <span data-i18n="projects.allRepos">Все репозитории на GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3.5: HOW WE WORK (4-STEP WORKFLOW) ==================== -->
+    <section class="process" id="process">
+      <div class="process__header js-scroll-reveal">
+        <span class="mono-tag" data-i18n="process.eyebrow">[ 03 // КАК РАБОТАЕМ ]</span>
+        <h2 class="process__display" data-i18n="process.title">ОТ БРИФА ДО РЕЛИЗА</h2>
+      </div>
+
+      <div class="process__grid-wrap">
+        <div class="process__progress" aria-hidden="true">
+          <span class="process__progress-fill" id="process-progress-fill"></span>
+        </div>
+        <ol class="process__grid">
+        <li class="process-step js-scroll-reveal">
+          <div class="process-step__top">
+            <span class="process-step__num">01 /</span>
+            <span class="process-step__time" data-i18n="process.s1.time">24 ЧАСА</span>
+          </div>
+          <h3 class="process-step__title" data-i18n="process.s1.title">БРИФ И ОЦЕНКА</h3>
+          <p class="process-step__desc" data-i18n="process.s1.desc">
+            Разбираем задачу, цели и референсы. За сутки даём понятный план, архитектуру, вилку бюджета и реальные сроки.
+          </p>
+        </li>
+
+        <li class="process-step js-scroll-reveal">
+          <div class="process-step__top">
+            <span class="process-step__num">02 /</span>
+            <span class="process-step__time" data-i18n="process.s2.time">3–5 ДНЕЙ</span>
+          </div>
+          <h3 class="process-step__title" data-i18n="process.s2.title">ПРОТОТИП И ДИЗАЙН</h3>
+          <p class="process-step__desc" data-i18n="process.s2.desc">
+            Проектируем структуру, визуальную систему, адаптив и интерактивные состояния. Согласуем макеты до старта разработки.
+          </p>
+        </li>
+
+        <li class="process-step js-scroll-reveal">
+          <div class="process-step__top">
+            <span class="process-step__num">03 /</span>
+            <span class="process-step__time" data-i18n="process.s3.time">2–8 НЕДЕЛЬ</span>
+          </div>
+          <h3 class="process-step__title" data-i18n="process.s3.title">РАЗРАБОТКА И QA</h3>
+          <p class="process-step__desc" data-i18n="process.s3.desc">
+            Собираем фронтенд, бэкенд, админку и интеграции, настраиваем SEO, анимации и тестируем на реальных устройствах.
+          </p>
+        </li>
+
+        <li class="process-step js-scroll-reveal">
+          <div class="process-step__top">
+            <span class="process-step__num">04 /</span>
+            <span class="process-step__time" data-i18n="process.s4.time">ЗАПУСК</span>
+          </div>
+          <h3 class="process-step__title" data-i18n="process.s4.title">РЕЛИЗ И ПЕРЕДАЧА</h3>
+          <p class="process-step__desc" data-i18n="process.s4.desc">
+            Деплоим на сервер, подключаем домен, аналитику и уведомления, передаём чистый Git-репозиторий, права и остаёмся на связи.
+          </p>
+        </li>
+      </ol>
       </div>
     </section>
 
@@ -552,7 +829,7 @@
     <section class="contact-marquee" id="contact-marquee" aria-hidden="true">
       <div class="marquee__track">
         <div class="marquee__group">
-          <span class="marquee__word" data-i18n="marquee.word1">START A PROJECT</span>
+          <span class="marquee__word" data-i18n="marquee.word1">ОБСУДИТЬ ПРОЕКТ</span>
           <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
             <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
             <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
@@ -564,7 +841,7 @@
           </svg>
         </div>
         <div class="marquee__group">
-          <span class="marquee__word" data-i18n="marquee.word1">START A PROJECT</span>
+          <span class="marquee__word" data-i18n="marquee.word1">ОБСУДИТЬ ПРОЕКТ</span>
           <svg class="marquee__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6">
             <line x1="24" y1="4" x2="24" y2="44"/><line x1="4" y1="24" x2="44" y2="24"/>
             <line x1="9.8" y1="9.8" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="9.8" y2="38.2"/>
@@ -582,28 +859,57 @@
     <section class="contact-section" id="contact">
       <div class="contact__grid grid-6">
         <div class="contact__info-col">
-          <span class="lime-chip js-scroll-reveal" data-i18n="contact.badge">03 // START A PROJECT</span>
+          <span class="lime-chip js-scroll-reveal" data-i18n="contact.badge">04 // ОБСУДИТЬ ПРОЕКТ</span>
 
           <h2 class="contact__headline js-kinetic js-scroll-reveal" data-cursor="cta" data-i18n="contact.headline">
-            GOT A WILD IDEA?
+            ЕСТЬ ДЕРЗКАЯ ИДЕЯ?
           </h2>
 
           <p class="contact__lead js-scroll-reveal" data-i18n="contact.lead">
-            Drop a short brief — we will get back with a clear plan, realistic timeline, and zero agency fluff.
+            Опишите задачу в паре абзацев — вернёмся в течение суток с планом, архитектурой и ориентиром по бюджету.
           </p>
 
           <div class="contact__meta-list js-scroll-reveal">
             <div class="contact__meta-row">
-              <span class="contact__meta-key" data-i18n="contact.m1.key">FORMAT</span>
-              <span class="contact__meta-val" data-i18n="contact.m1.val">Websites · Nuxt · Platforms</span>
+              <span class="contact__meta-key" data-i18n="contact.m1.key">ФОРМАТ</span>
+              <span class="contact__meta-val" data-i18n="contact.m1.val">Сайты · Веб-сервисы · Фуллстек</span>
             </div>
             <div class="contact__meta-row">
-              <span class="contact__meta-key" data-i18n="contact.m2.key">RESPONSE</span>
-              <span class="contact__meta-val" data-i18n="contact.m2.val">Within 24 hours</span>
+              <span class="contact__meta-key" data-i18n="contact.m2.key">УСЛОВИЯ</span>
+              <span class="contact__meta-val" data-i18n="contact.m2.val">Договор · NDA · Код и права</span>
             </div>
             <div class="contact__meta-row">
-              <span class="contact__meta-key" data-i18n="contact.m3.key">LOCATION</span>
-              <span class="contact__meta-val" data-i18n="contact.m3.val">Remote worldwide</span>
+              <span class="contact__meta-key" data-i18n="contact.m3.key">ЧАСОВОЙ ПОЯС</span>
+              <span class="contact__meta-val" data-i18n="contact.m3.val">UTC+3 · Удалённо по всему миру</span>
+            </div>
+          </div>
+
+          <!-- One-Tap Direct Channels (Configured in js/i18n-dict.js -> QQ.CONFIG) -->
+          <div class="contact__quick js-scroll-reveal">
+            <span class="mono-tag" data-i18n="contact.directLabel">// БЫСТРАЯ СВЯЗЬ В 1 ТАП</span>
+            <div class="contact__quick-row">
+              <a
+                href="https://t.me/YOUR_TELEGRAM"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="quick-btn quick-btn--accent"
+                id="quick-tg-link"
+                data-cursor="link"
+              >
+                <span data-i18n="contact.tgBtn">TELEGRAM ↗</span>
+              </a>
+              <button type="button" class="quick-btn" id="quick-email-btn" data-cursor="link">
+                <span id="quick-email-label" data-i18n="contact.emailBtn">СКОПИРОВАТЬ EMAIL</span>
+              </button>
+              <a
+                href="https://github.com/QQCorporation"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="quick-btn"
+                data-cursor="link"
+              >
+                <span>GITHUB ↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -611,7 +917,7 @@
         <div class="contact__form-col js-scroll-reveal">
           <div class="request-card">
             <div class="request-card__head">
-              <span class="request-card__title" data-i18n="form.title">LEAVE A REQUEST</span>
+              <span class="request-card__title" data-i18n="form.title">ОСТАВИТЬ ЗАЯВКУ</span>
               <span>// DIRECT BRIEF</span>
             </div>
 
@@ -620,22 +926,18 @@
               <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
               <div class="field">
-                <span class="field__label" data-i18n="form.scopeLabel">PROJECT TYPE</span>
-                <div class="scope-chips" role="group" aria-label="Project type">
-                  <button type="button" class="scope-chip is-selected" data-scope="website" data-cursor="link" data-i18n="form.s1">WEBSITE</button>
-                  <button type="button" class="scope-chip" data-scope="webapp" data-cursor="link" data-i18n="form.s2">WEB APP</button>
-                  <button type="button" class="scope-chip" data-scope="design" data-cursor="link" data-i18n="form.s3">DESIGN + CODE</button>
-                  <button type="button" class="scope-chip" data-scope="other" data-cursor="link" data-i18n="form.s4">OTHER</button>
-                </div>
-                <div class="scope-estimate" id="scope-estimate" aria-live="polite">
-                  <span class="scope-estimate__time" id="scope-est-time">~7–14 DAYS</span>
-                  <span class="scope-estimate__deliverables" id="scope-est-deliverables">DESIGN · NUXT / STATIC · BASIC SEO</span>
+                <span class="field__label" data-i18n="form.scopeLabel">ТИП ПРОЕКТА</span>
+                <div class="scope-chips" role="group" aria-label="Тип проекта">
+                  <button type="button" class="scope-chip is-selected" data-scope="website" data-cursor="link" data-i18n="form.s1">САЙТ ПОД КЛЮЧ</button>
+                  <button type="button" class="scope-chip" data-scope="webapp" data-cursor="link" data-i18n="form.s2">ВЕБ-СЕРВИС / ЛК</button>
+                  <button type="button" class="scope-chip" data-scope="design" data-cursor="link" data-i18n="form.s3">ПРОМО + МОУШН</button>
+                  <button type="button" class="scope-chip" data-scope="other" data-cursor="link" data-i18n="form.s4">ДРУГОЕ</button>
                 </div>
               </div>
 
               <div class="field-row">
                 <label class="field">
-                  <span class="field__label" data-i18n="form.nameLabel">YOUR NAME</span>
+                  <span class="field__label" data-i18n="form.nameLabel">КАК ОБРАЩАТЬСЯ</span>
                   <input
                     class="field__input"
                     type="text"
@@ -643,15 +945,16 @@
                     required
                     maxlength="100"
                     autocomplete="name"
+                    enterkeyhint="next"
                     aria-describedby="err-name"
                     data-i18n-placeholder="form.namePlaceholder"
-                    placeholder="Alex"
+                    placeholder="Иван"
                   >
                   <span class="field__error" id="err-name" role="alert"></span>
                 </label>
 
                 <label class="field">
-                  <span class="field__label" data-i18n="form.contactLabel">TELEGRAM OR EMAIL</span>
+                  <span class="field__label" data-i18n="form.contactLabel">TELEGRAM, ТЕЛЕФОН ИЛИ EMAIL</span>
                   <input
                     class="field__input"
                     type="text"
@@ -660,24 +963,26 @@
                     maxlength="120"
                     autocapitalize="none"
                     autocorrect="off"
+                    enterkeyhint="next"
                     aria-describedby="err-contact"
                     data-i18n-placeholder="form.contactPlaceholder"
-                    placeholder="@username or mail"
+                    placeholder="@username, телефон или почта"
                   >
                   <span class="field__error" id="err-contact" role="alert"></span>
                 </label>
               </div>
 
               <label class="field">
-                <span class="field__label" data-i18n="form.taskLabel">ABOUT THE TASK</span>
+                <span class="field__label" data-i18n="form.taskLabel">КОРОТКО О ЗАДАЧЕ</span>
                 <textarea
                   class="field__input field__textarea"
                   name="message"
                   required
                   maxlength="1500"
+                  enterkeyhint="send"
                   aria-describedby="err-message"
                   data-i18n-placeholder="form.taskPlaceholder"
-                  placeholder="What are we building, rough goals or links..."
+                  placeholder="Что нужно сделать, цели или референсы..."
                 ></textarea>
                 <span class="field__error" id="err-message" role="alert"></span>
               </label>
@@ -695,8 +1000,8 @@
                   >
                   <span class="consent-check__box" aria-hidden="true"></span>
                   <span class="consent-check__text">
-                    <span data-i18n="form.consentLead">I agree to the processing of personal data in accordance with the</span>
-                    <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="consent-check__link" data-cursor="link" data-i18n="form.consentLink">Privacy Policy</a>
+                    <span data-i18n="form.consentLead">Согласен(а) на обработку персональных данных в соответствии с</span>
+                    <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="consent-check__link" data-cursor="link" data-i18n="form.consentLink">Политикой конфиденциальности</a>
                   </span>
                 </label>
                 <span class="field__error" id="err-consent" role="alert"></span>
@@ -705,24 +1010,24 @@
               <div class="form-alert" id="form-alert" role="alert" hidden>
                 <p class="form-alert__text" id="form-alert-text"></p>
                 <button type="button" class="cta-ghost form-alert__copy" id="copy-brief-btn" data-cursor="link" data-i18n="form.copyBrief">
-                  COPY BRIEF
+                  СКОПИРОВАТЬ БРИФ
                 </button>
               </div>
 
               <button type="submit" class="request-submit" id="request-submit-btn" data-cursor="link" data-magnetic>
-                <span id="request-submit-label" data-i18n="form.submit">SEND REQUEST</span>
+                <span id="request-submit-label" data-i18n="form.submit">ОТПРАВИТЬ ЗАЯВКУ</span>
                 <span aria-hidden="true">→</span>
               </button>
             </form>
 
             <div class="request-success" id="request-success" aria-live="polite">
               <span class="request-success__code" id="request-ticket">TICKET #QQ-0000</span>
-              <h3 class="request-success__title" data-i18n="form.okTitle">REQUEST RECEIVED</h3>
+              <div class="request-success__title" role="heading" aria-level="3" data-i18n="form.okTitle">ЗАЯВКА ОТПРАВЛЕНА</div>
               <p class="request-success__text" data-i18n="form.okText">
-                Thanks — your brief is logged. We will reach out via the contact you left.
+                Бриф доставлен на сервер. Мы свяжемся с вами по указанному контакту в течение 24 часов.
               </p>
               <button type="button" class="cta-ghost" id="request-reset-btn" data-cursor="link" data-i18n="form.again">
-                SEND ANOTHER
+                ОТПРАВИТЬ ЕЩЁ
               </button>
             </div>
           </div>
@@ -731,14 +1036,14 @@
 
       <footer class="site-footer grid-6">
         <div class="footer__links">
-          <a href="#contact" class="footer__link" data-scroll-to="#contact" data-cursor="link" data-i18n="footer.contact">CONTACT</a>
-          <a href="privacy.html" class="footer__link" data-cursor="link" data-i18n="footer.privacy">PRIVACY</a>
+          <a href="#contact" class="footer__link" data-scroll-to="#contact" data-cursor="link" data-i18n="footer.contact">СВЯЗАТЬСЯ</a>
+          <a href="privacy.html" class="footer__link" data-cursor="link" data-i18n="footer.privacy">ПОЛИТИКА ПДН</a>
           <span>© 2026 QQ CORPORATION</span>
         </div>
 
         <div class="footer__launcher">
           <div class="launcher-meter">
-            <span class="launcher-meter__label" id="launcher-status" data-i18n="launcher.idle">CHARGE 0/5</span>
+            <span class="launcher-meter__label" id="launcher-status" data-i18n="launcher.idle">ЗАРЯД 0/5</span>
             <div class="launcher-cells" id="launcher-cells" aria-hidden="true">
               <span class="launcher-cell"></span>
               <span class="launcher-cell"></span>
@@ -751,7 +1056,7 @@
             type="button"
             class="launcher-btn"
             id="launcher-btn"
-            aria-label="Click 5 times to charge laser and launch signal rocket"
+            aria-label="Нажмите 5 раз, чтобы зарядить лазер и запустить сигнальную ракету"
             data-cursor="link"
             data-magnetic
           >
@@ -761,7 +1066,7 @@
               <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
               <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
             </svg>
-            <span id="launcher-btn-text" data-i18n="launcher.btn">TAP TO CHARGE</span>
+            <span id="launcher-btn-text" data-i18n="launcher.btn">НАКЛИКАЙ СИГНАЛ</span>
           </button>
         </div>
       </footer>
@@ -862,21 +1167,71 @@
     </div>
   </div>
 
+  <!-- Case Study Slide-Over Drawer (Desktop) / Native Bottom Sheet (Mobile) -->
+  <div class="case-backdrop" id="case-backdrop" aria-hidden="true"></div>
+  <aside class="case-sheet" id="case-sheet" role="dialog" aria-modal="true" aria-labelledby="case-title" aria-hidden="true">
+    <div class="case-sheet__grab" aria-hidden="true"><span></span></div>
+    <div class="case-sheet__head">
+      <div class="case-sheet__meta">
+        <span class="case-sheet__index" id="case-index">01 // CASE</span>
+        <span class="case-sheet__status" id="case-status">● LIVE</span>
+      </div>
+      <button type="button" class="case-sheet__close" id="case-close-btn" aria-label="Close case study" data-cursor="link">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="case-sheet__scroll" id="case-scroll">
+      <div class="case-sheet__media">
+        <img class="case-sheet__img" id="case-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'/%3E" alt="" width="1200" height="750" decoding="async">
+      </div>
+
+      <div class="case-sheet__title" id="case-title" role="heading" aria-level="2"></div>
+      <div class="case-sheet__tags" id="case-tags"></div>
+
+      <div class="case-sheet__sections">
+        <div class="case-sheet__block">
+          <span class="mono-tag" data-i18n="case.challenge">01 // ЗАДАЧА</span>
+          <p class="case-sheet__text" id="case-challenge"></p>
+        </div>
+        <div class="case-sheet__block">
+          <span class="mono-tag" data-i18n="case.solution">02 // ЧТО СДЕЛАЛИ</span>
+          <p class="case-sheet__text" id="case-solution"></p>
+        </div>
+        <div class="case-sheet__block">
+          <span class="mono-tag" data-i18n="case.outcome">03 // РЕЗУЛЬТАТ И СТАТУС</span>
+          <p class="case-sheet__text" id="case-outcome"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-sheet__actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="case-sheet__cta-live" id="case-live-btn" data-cursor="link">
+        <span id="case-live-label" data-i18n="case.openLive">ОТКРЫТЬ САЙТ ↗</span>
+      </a>
+      <button type="button" class="case-sheet__cta-discuss" id="case-discuss-btn" data-cursor="link">
+        <span data-i18n="case.discuss">ОБСУДИТЬ ПОХОЖИЙ →</span>
+      </button>
+    </div>
+  </aside>
+
   <!-- Local Vendor Libraries -->
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/lenis.min.js"></script>
 
   <!-- Modular QQCorporation Scripts -->
-  <script defer src="js/i18n-dict.js?v=11"></script>
-  <script defer src="js/text-kinetic.js?v=11"></script>
-  <script defer src="js/i18n.js?v=11"></script>
-  <script defer src="js/theme.js?v=11"></script>
-  <script defer src="js/liquid-qq.js?v=11"></script>
-  <script defer src="js/cursor.js?v=11"></script>
-  <script defer src="js/door-easter-egg.js?v=11"></script>
-  <script defer src="js/power-features.js?v=11"></script>
-  <script defer src="js/preloader.js?v=11"></script>
-  <script defer src="js/main.js?v=11"></script>
+  <script defer src="js/i18n-dict.js?v=38"></script>
+  <script defer src="js/text-kinetic.js?v=38"></script>
+  <script defer src="js/i18n.js?v=38"></script>
+  <script defer src="js/theme.js?v=38"></script>
+  <script defer src="js/liquid-qq.js?v=38"></script>
+  <script defer src="js/cursor.js?v=38"></script>
+  <script defer src="js/door-easter-egg.js?v=38"></script>
+  <script defer src="js/power-features.js?v=38"></script>
+  <script defer src="js/hero-motion.js?v=38"></script>
+  <script defer src="js/preloader.js?v=38"></script>
+  <script defer src="js/scroll-choreography.js?v=38"></script>
+  <script defer src="js/main.js?v=38"></script>
 </body>
 </html>

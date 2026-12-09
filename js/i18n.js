@@ -1,17 +1,14 @@
 /* ==========================================================================
-   QQCorporation — Hybrid Geo-Location + Browser + Manual RU/EN Localization
+   QQCorporation — Browser + Manual RU/EN Localization (Zero 3rd-Party Geo-IP)
    Includes Fast Technical Decode / Scramble Transition on Manual Toggle
    ========================================================================== */
 (function () {
   window.QQ = window.QQ || {};
 
   const STORAGE_KEY = 'qq_lang';
-  const GEO_CACHE_KEY = 'qq_geo_lang';
-  const CIS_COUNTRIES = new Set(['RU', 'BY', 'KZ', 'KG', 'AM', 'UZ', 'TJ', 'MD']);
   const SCRAMBLE_GLYPHS = '/#_01X[]+*<>';
 
-  let currentLang = 'en';
-  let userOverrode = false;
+  let currentLang = 'ru';
   let swapToken = 0;
 
   function detectBrowserLang() {
@@ -130,7 +127,6 @@
     });
 
     if (opts.persist) {
-      userOverrode = true;
       try {
         localStorage.setItem(STORAGE_KEY, currentLang);
       } catch (_) {}
@@ -204,67 +200,6 @@
     });
   }
 
-  async function fetchCountryWithTimeout(url, parser, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(function () {
-      controller.abort();
-    }, timeoutMs);
-    try {
-      const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-      if (!res.ok) return null;
-      return await parser(res);
-    } catch (_) {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function detectGeoLanguage() {
-    if (userOverrode) return;
-
-    try {
-      const cached = sessionStorage.getItem(GEO_CACHE_KEY);
-      if (cached === 'ru' || cached === 'en') {
-        if (cached !== currentLang && !userOverrode) {
-          applyLanguage(cached, { persist: false, animate: false });
-        }
-        return;
-      }
-    } catch (_) {}
-
-    let country = await fetchCountryWithTimeout(
-      'https://get.geojs.io/v1/ip/country.json',
-      async function (r) {
-        const data = await r.json();
-        return data && data.country ? String(data.country).toUpperCase() : null;
-      },
-      1600
-    );
-
-    if (!country) {
-      country = await fetchCountryWithTimeout(
-        'https://ipapi.co/country/',
-        async function (r) {
-          const text = (await r.text()).trim().toUpperCase();
-          return /^[A-Z]{2}$/.test(text) ? text : null;
-        },
-        1600
-      );
-    }
-
-    if (!country || userOverrode) return;
-
-    const geoLang = CIS_COUNTRIES.has(country) ? 'ru' : 'en';
-    try {
-      sessionStorage.setItem(GEO_CACHE_KEY, geoLang);
-    } catch (_) {}
-
-    if (geoLang !== currentLang && !userOverrode) {
-      applyLanguage(geoLang, { persist: false, animate: false });
-    }
-  }
-
   function init() {
     let saved = null;
     try {
@@ -272,11 +207,9 @@
     } catch (_) {}
 
     if (saved === 'ru' || saved === 'en') {
-      userOverrode = true;
       applyLanguage(saved, { persist: false, animate: false });
     } else {
       applyLanguage(detectBrowserLang(), { persist: false, animate: false });
-      detectGeoLanguage();
     }
 
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {

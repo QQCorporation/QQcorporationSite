@@ -1,0 +1,23 @@
+{
+  "name": "QQCorporation — Разработка сайтов, Nuxt и веб-платформ",
+  "short_name": "QQ Corp",
+  "description": "Независимый коллектив веб-разработчиков. Быстрые сайты на Nuxt и Vue, веб-платформы и живые интерфейсы.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0E10",
+  "theme_color": "#0C0E10",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 
     if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
       window.gsap.registerPlugin(window.ScrollTrigger);
+      window.ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
     if (!reducedMotion && typeof window.Lenis !== 'undefined') {
@@ -41,6 +42,10 @@
   }
 
   function initScrollReveals() {
+    if (window.QQ.scrollChoreography && typeof window.QQ.scrollChoreography.init === 'function') {
+      window.QQ.scrollChoreography.init();
+      return;
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
       return;
@@ -59,21 +64,6 @@
         }
       });
     });
-
-    document.querySelectorAll('.js-project-card').forEach(function (card, idx) {
-      window.gsap.from(card, {
-        y: 48,
-        opacity: 0,
-        duration: 0.92,
-        delay: (idx % 2) * 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 88%',
-          once: true
-        }
-      });
-    });
   }
 
   function initUnpackingMenu() {
@@ -84,6 +74,92 @@
     if (!openBtn || !pod) return;
 
     let open = false;
+    let menuDecodeToken = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MENU_GLYPHS = '/#_01X[]+*<>';
+    const menuMetaEl = pod.querySelector('.menu-pod__meta');
+    const menuLinks = Array.from(pod.querySelectorAll('.menu-pod__link'));
+    const menuFootLinks = Array.from(pod.querySelectorAll('.menu-pod__foot a'));
+
+    function resolveNodeText(el) {
+      if (!el) return '';
+      const key = el.getAttribute('data-i18n');
+      if (key && window.QQ.i18n && typeof window.QQ.i18n.t === 'function') {
+        const translated = window.QQ.i18n.t(key);
+        if (translated && translated !== key) {
+          el.dataset.menuRaw = translated;
+          return translated;
+        }
+      }
+      if (!el.dataset.menuRaw) {
+        el.dataset.menuRaw = (el.textContent || '').trim();
+      }
+      return el.dataset.menuRaw;
+    }
+
+    function decodeTextNode(el, durationMs, delayMs, token) {
+      if (!el || reducedMotion) return;
+      const target = resolveNodeText(el);
+      if (!target) return;
+      const chars = Array.from(target);
+      const total = chars.length;
+
+      function startAnim() {
+        if (token !== menuDecodeToken) return;
+        const t0 = performance.now();
+        function frame(now) {
+          if (token !== menuDecodeToken) {
+            el.textContent = target;
+            return;
+          }
+          const elapsed = now - t0;
+          const progress = Math.min(1, elapsed / durationMs);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const locked = Math.floor(eased * total);
+
+          let out = '';
+          for (let i = 0; i < total; i++) {
+            const ch = chars[i];
+            if (ch === ' ' || ch === '\u00A0' || ch === '/' || ch === '↗') {
+              out += ch;
+            } else if (i < locked) {
+              out += ch;
+            } else {
+              out += MENU_GLYPHS[(i + Math.floor(elapsed / 28)) % MENU_GLYPHS.length];
+            }
+          }
+          el.textContent = out;
+
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            el.textContent = target;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      if (delayMs > 0) {
+        setTimeout(startAnim, delayMs);
+      } else {
+        startAnim();
+      }
+    }
+
+    function playMenuDecode() {
+      if (reducedMotion) return;
+      const token = ++menuDecodeToken;
+      if (menuMetaEl) decodeTextNode(menuMetaEl, 280, 40, token);
+      menuLinks.forEach(function (link, idx) {
+        const label = link.querySelector('.menu-pod__label');
+        const num = link.querySelector('.menu-pod__num');
+        if (label) decodeTextNode(label, 340, 75 + idx * 65, token);
+        if (num) decodeTextNode(num, 220, 110 + idx * 65, token);
+      });
+      menuFootLinks.forEach(function (a, idx) {
+        decodeTextNode(a, 280, 260 + idx * 60, token);
+      });
+    }
 
     function computeClosedClip() {
       const btnRect = openBtn.getBoundingClientRect();
@@ -112,7 +188,13 @@
       open = Boolean(state);
       openBtn.setAttribute('aria-expanded', String(open));
       pod.setAttribute('aria-hidden', String(!open));
+      document.documentElement.classList.toggle('is-menu-open', open);
       updateButtonText();
+
+      if (window.QQ.lenis) {
+        if (open) window.QQ.lenis.stop();
+        else window.QQ.lenis.start();
+      }
 
       if (open) {
         const closedClip = computeClosedClip();
@@ -124,7 +206,9 @@
         }
         pod.classList.add('is-open');
         pod.style.clipPath = 'inset(0px 0px 0px 0px round 4px)';
+        playMenuDecode();
       } else {
+        menuDecodeToken += 1;
         const closedClip = computeClosedClip();
         if (closedClip) pod.style.clipPath = closedClip;
         pod.classList.remove('is-open');
@@ -143,6 +227,10 @@
       if (e.key === 'Escape' && open) setOpen(false);
     });
 
+    window.addEventListener('orientationchange', function () {
+      if (open) setOpen(false);
+    });
+
     document.querySelectorAll('[data-scroll-to]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         const selector = link.getAttribute('data-scroll-to');
@@ -151,10 +239,14 @@
         e.preventDefault();
         setOpen(false);
 
+        const headerEl = document.querySelector('.site-header');
+        const offset = selector === '#hero' ? 0 : -(headerEl ? Math.round(headerEl.getBoundingClientRect().height) - 2 : 0);
+
         if (window.QQ.lenis) {
-          window.QQ.lenis.scrollTo(target, { offset: 0, duration: 1.2 });
+          window.QQ.lenis.scrollTo(target, { offset: offset, duration: 1.15 });
         } else {
-          target.scrollIntoView({ behavior: 'smooth' });
+          const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+          window.scrollTo({ top: top, behavior: 'smooth' });
         }
       });
     });
@@ -187,6 +279,11 @@
         selectedScope = chip.getAttribute('data-scope') || 'website';
       });
     });
+
+    window.QQ.selectScope = function (scopeKey) {
+      const targetChip = form.querySelector('.scope-chip[data-scope="' + scopeKey + '"]');
+      if (targetChip) targetChip.click();
+    };
 
     function setFieldError(inputEl, errId, msgKey) {
       const errEl = document.getElementById(errId);
@@ -317,6 +414,9 @@
           if (ticketEl) ticketEl.textContent = 'TICKET ' + body.ticket;
           form.classList.add('is-hidden');
           if (successEl) successEl.classList.add('is-visible');
+        } else if (res.status === 429) {
+          if (alertText) alertText.textContent = tr('form.errRateLimit', 'Too many requests. Please wait a bit.');
+          if (alertBox) alertBox.hidden = false;
         } else if (!isJson || res.status === 404 || res.status === 405) {
           // Honest fallback: static server without PHP execution
           if (alertText) alertText.textContent = tr('form.errNoBackend', 'PHP backend send.php is not active here.');
@@ -348,6 +448,232 @@
     }
   }
 
+  function smoothScrollToTarget(selector) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    const headerEl = document.querySelector('.site-header');
+    const offset = selector === '#hero' ? 0 : -(headerEl ? Math.round(headerEl.getBoundingClientRect().height) - 2 : 0);
+    if (window.QQ.lenis) {
+      window.QQ.lenis.scrollTo(target, { offset: offset, duration: 1.05 });
+    } else {
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+
+  function initCaseSheet() {
+    const sheet = document.getElementById('case-sheet');
+    const backdrop = document.getElementById('case-backdrop');
+    const closeBtn = document.getElementById('case-close-btn');
+    const scrollEl = document.getElementById('case-scroll');
+    const indexEl = document.getElementById('case-index');
+    const statusEl = document.getElementById('case-status');
+    const imgEl = document.getElementById('case-img');
+    const titleEl = document.getElementById('case-title');
+    const tagsEl = document.getElementById('case-tags');
+    const challengeEl = document.getElementById('case-challenge');
+    const solutionEl = document.getElementById('case-solution');
+    const outcomeEl = document.getElementById('case-outcome');
+    const liveBtn = document.getElementById('case-live-btn');
+    const liveLabel = document.getElementById('case-live-label');
+    const discussBtn = document.getElementById('case-discuss-btn');
+    if (!sheet || !window.QQ.CASES) return;
+
+    let activeCaseId = null;
+    let openerEl = null;
+
+    function tr(key, fallback) {
+      return window.QQ.i18n ? window.QQ.i18n.t(key) : fallback;
+    }
+
+    function renderCase(id) {
+      const item = window.QQ.CASES[id];
+      if (!item) return;
+      const lang = window.QQ.i18n ? window.QQ.i18n.getLang() : 'ru';
+      const loc = item[lang] || item.ru;
+
+      if (indexEl) indexEl.textContent = item.index;
+      if (statusEl) statusEl.textContent = loc.status;
+      if (titleEl) titleEl.textContent = loc.title;
+      if (challengeEl) challengeEl.textContent = loc.challenge;
+      if (solutionEl) solutionEl.textContent = loc.solution;
+      if (outcomeEl) outcomeEl.textContent = loc.outcome;
+
+      if (imgEl) {
+        imgEl.classList.remove('is-broken');
+        imgEl.alt = loc.title;
+        imgEl.onerror = function () {
+          if (item.fallbackImg && imgEl.getAttribute('src') !== item.fallbackImg) {
+            imgEl.setAttribute('src', item.fallbackImg);
+          } else {
+            imgEl.classList.add('is-broken');
+          }
+        };
+        imgEl.setAttribute('src', item.img);
+      }
+
+      if (tagsEl) {
+        tagsEl.textContent = '';
+        (item.tags || []).forEach(function (tag) {
+          const span = document.createElement('span');
+          span.className = 'stack-tag';
+          span.textContent = tag;
+          tagsEl.appendChild(span);
+        });
+      }
+
+      if (liveBtn) {
+        if (item.liveUrl) {
+          liveBtn.hidden = false;
+          liveBtn.setAttribute('href', item.liveUrl);
+          if (liveLabel) liveLabel.textContent = loc.liveLabel || tr('case.openLive', 'VISIT LIVE SITE ↗');
+        } else {
+          liveBtn.hidden = true;
+          liveBtn.setAttribute('href', '#contact');
+        }
+      }
+
+      if (discussBtn) {
+        const span = discussBtn.querySelector('span');
+        if (span) {
+          span.textContent = item.liveUrl
+            ? tr('case.discuss', 'ОБСУДИТЬ ПОХОЖИЙ →')
+            : tr('case.discussWip', 'ХОЧУ ПОХОЖУЮ ПЛАТФОРМУ →');
+        }
+      }
+    }
+
+    function openCase(id, triggerEl) {
+      if (!window.QQ.CASES[id]) return;
+      activeCaseId = id;
+      openerEl = triggerEl || null;
+      renderCase(id);
+      if (scrollEl) scrollEl.scrollTop = 0;
+
+      sheet.classList.add('is-open');
+      sheet.setAttribute('aria-hidden', 'false');
+      if (window.QQ.cursor && typeof window.QQ.cursor.reset === 'function') {
+        window.QQ.cursor.reset();
+      }
+      if (backdrop) {
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      }
+      document.documentElement.classList.add('is-menu-open');
+      if (window.QQ.lenis) window.QQ.lenis.stop();
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCase(restoreFocus) {
+      if (!activeCaseId) return;
+      activeCaseId = null;
+      sheet.classList.remove('is-open');
+      sheet.setAttribute('aria-hidden', 'true');
+      if (backdrop) {
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+      }
+      const menuPod = document.getElementById('menu-pod');
+      if (!menuPod || !menuPod.classList.contains('is-open')) {
+        document.documentElement.classList.remove('is-menu-open');
+        if (window.QQ.lenis) window.QQ.lenis.start();
+      }
+      if (restoreFocus && openerEl && typeof openerEl.focus === 'function') {
+        openerEl.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-case]').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        // Let Ctrl/Cmd/Shift-click on <a> cards open external URL directly
+        if (card.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) {
+          return;
+        }
+        e.preventDefault();
+        openCase(card.getAttribute('data-case'), card);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeCase(true); });
+    if (backdrop) backdrop.addEventListener('click', function () { closeCase(true); });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && activeCaseId) closeCase(true);
+    });
+
+    if (discussBtn) {
+      discussBtn.addEventListener('click', function () {
+        const item = activeCaseId ? window.QQ.CASES[activeCaseId] : null;
+        closeCase(false);
+        if (item && item.scope && typeof window.QQ.selectScope === 'function') {
+          window.QQ.selectScope(item.scope);
+        }
+        smoothScrollToTarget('#contact');
+        const nameInput = document.querySelector('#request-form input[name="name"]');
+        if (nameInput) setTimeout(function () { nameInput.focus(); }, 450);
+      });
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (activeCaseId) setTimeout(function () { renderCase(activeCaseId); }, 20);
+      });
+    });
+  }
+
+  function initDirectContacts() {
+    const tgLink = document.getElementById('quick-tg-link');
+    const emailBtn = document.getElementById('quick-email-btn');
+    const emailLabel = document.getElementById('quick-email-label');
+    const cfg = window.QQ.CONFIG || {};
+
+    const tr = function (key, fallback) {
+      return window.QQ.i18n ? window.QQ.i18n.t(key) : fallback;
+    };
+
+    if (tgLink) {
+      const url = (cfg.telegramUrl || '').trim();
+      const isConfigured = Boolean(url && url.indexOf('YOUR_') === -1);
+      if (isConfigured) {
+        tgLink.setAttribute('href', url);
+      } else {
+        tgLink.hidden = true;
+      }
+    }
+
+    if (emailBtn && emailLabel) {
+      const email = (cfg.email || '').trim();
+      const isEmailConfigured = Boolean(email && email.indexOf('YOUR_') === -1);
+      if (!isEmailConfigured) {
+        emailBtn.hidden = true;
+      } else {
+        let resetTimer = null;
+        emailBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            ta.remove();
+          }
+          emailBtn.classList.add('is-copied');
+          emailLabel.textContent = tr('contact.emailCopied', 'EMAIL COPIED ✓');
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            emailBtn.classList.remove('is-copied');
+            emailLabel.textContent = tr('contact.emailBtn', 'COPY EMAIL');
+          }, 2200);
+        });
+      }
+    }
+  }
+
   function bootstrap() {
     initLenisAndScrollTrigger();
     if (window.QQ.i18n) window.QQ.i18n.init();
@@ -362,7 +688,34 @@
 
     initUnpackingMenu();
     initRequestForm();
+    initCaseSheet();
+    initDirectContacts();
     initScrollReveals();
+
+    // Floating desktop header: tracks Hero dark-right overlap + scrolled pill backing
+    const headerEl = document.getElementById('site-header');
+    const heroEl = document.getElementById('hero');
+    if (headerEl) {
+      let lastScrolled = false;
+      let lastOverHero = true;
+      function syncHeaderChrome() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        const scrolled = y > 40;
+        const overHero = heroEl ? heroEl.getBoundingClientRect().bottom > 56 : y < window.innerHeight * 0.85;
+
+        if (scrolled !== lastScrolled) {
+          lastScrolled = scrolled;
+          headerEl.classList.toggle('is-scrolled', scrolled);
+        }
+        if (overHero !== lastOverHero) {
+          lastOverHero = overHero;
+          headerEl.classList.toggle('is-over-hero', overHero);
+        }
+      }
+      syncHeaderChrome();
+      window.addEventListener('scroll', syncHeaderChrome, { passive: true });
+      window.addEventListener('resize', syncHeaderChrome, { passive: true });
+    }
 
     if (window.QQ.preloader) {
       window.QQ.preloader.play();

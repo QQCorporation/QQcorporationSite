@@ -17,9 +17,77 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // === CONFIGURATION (fill before production deploy) ===
-$TG_BOT_TOKEN = getenv('QQ_TG_BOT_TOKEN') ?: ''; // e.g. '123456:ABC-DEF...'
-$TG_CHAT_ID   = getenv('QQ_TG_CHAT_ID')   ?: ''; // e.g. '-1001234567890' or your user ID
-$MAIL_TO      = getenv('QQ_MAIL_TO')      ?: ''; // optional fallback email
+$TG_BOT_TOKEN  = getenv('QQ_TG_BOT_TOKEN') ?: ''; // e.g. '123456:ABC-DEF...'
+$TG_CHAT_ID    = getenv('QQ_TG_CHAT_ID')   ?: ''; // e.g. '-1001234567890' or your user ID
+$MAIL_TO       = getenv('QQ_MAIL_TO')      ?: ''; // optional fallback email
+$RATE_MAX      = 5;    // max requests per window per hashed IP
+$RATE_WINDOW_S = 3600; // 1 hour sliding window
+
+// Basic same-origin guard against cross-site form spam
+$serverHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$serverHost = preg_replace('/:\d+$/', '', $serverHost);
+foreach (['HTTP_ORIGIN', 'HTTP_REFERER'] as $hdr) {
+    if (!empty($_SERVER[$hdr]) && $serverHost !== '') {
+        $reqHost = strtolower((string)(parse_url((string)$_SERVER[$hdr], PHP_URL_HOST) ?: ''));
+        if ($reqHost !== '' && $reqHost !== $serverHost) {
+            http_response_code(403);
+            echo json_encode(['ok' => false, 'error' => 'forbidden_origin']);
+            exit;
+        }
+    }
+}
+
+$storageDir = __DIR__ . '/storage';
+if (!is_dir($storageDir)) {
+    @mkdir($storageDir, 0750, true);
+}
+
+$ipHash = hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+
+// File-based sliding-window IP rate limiting (atomic flock)
+$rateFile = $storageDir . '/ratelimit.json';
+$rfp = @fopen($rateFile, 'c+');
+if ($rfp !== false) {
+    if (flock($rfp, LOCK_EX)) {
+        $rawRates = stream_get_contents($rfp);
+        $rates = json_decode($rawRates ?: '{}', true);
+        if (!is_array($rates)) {
+            $rates = [];
+        }
+        $now = time();
+        $cutoff = $now - $RATE_WINDOW_S;
+        foreach ($rates as $k => $stamps) {
+            if (!is_array($stamps)) {
+                unset($rates[$k]);
+                continue;
+            }
+            $fresh = array_values(array_filter($stamps, static fn($ts) => is_int($ts) && $ts > $cutoff));
+            if (count($fresh) === 0) {
+                unset($rates[$k]);
+            } else {
+                $rates[$k] = $fresh;
+            }
+        }
+        $clientHits = $rates[$ipHash] ?? [];
+        if (count($clientHits) >= $RATE_MAX) {
+            $retryAfter = max(60, ($clientHits[0] + $RATE_WINDOW_S) - $now);
+            flock($rfp, LOCK_UN);
+            fclose($rfp);
+            header('Retry-After: ' . $retryAfter);
+            http_response_code(429);
+            echo json_encode(['ok' => false, 'error' => 'rate_limited', 'retry_after' => $retryAfter]);
+            exit;
+        }
+        $clientHits[] = $now;
+        $rates[$ipHash] = $clientHits;
+        rewind($rfp);
+        ftruncate($rfp, 0);
+        fwrite($rfp, json_encode($rates));
+        fflush($rfp);
+        flock($rfp, LOCK_UN);
+    }
+    fclose($rfp);
+}
 
 // Read & parse JSON payload (cap at 16 KB)
 $raw = file_get_contents('php://input', false, null, 0, 16384);
@@ -72,14 +140,10 @@ $entry = [
     'contact'    => $contact,
     'message'    => $message,
     'consent'    => true,
-    'ip_hash'    => hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''))
+    'ip_hash'    => $ipHash
 ];
 
 // 1. Store lead locally on your hosting server (stays inside RF if hosted in RF)
-$storageDir = __DIR__ . '/storage';
-if (!is_dir($storageDir)) {
-    @mkdir($storageDir, 0750, true);
-}
 $logFile = $storageDir . '/leads.jsonl';
 $saved = @file_put_contents(
     $logFile,

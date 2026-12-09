@@ -170,6 +170,16 @@
       tickCountdown();
     }
 
+    btn.addEventListener('pointerdown', function () {
+      if (!locked) btn.classList.add('is-kick');
+    }, { passive: true });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      btn.addEventListener(ev, function () {
+        btn.classList.remove('is-kick');
+      }, { passive: true });
+    });
+
     btn.addEventListener('click', function () {
       if (locked) return;
 

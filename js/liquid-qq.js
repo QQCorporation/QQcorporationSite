@@ -93,6 +93,8 @@
     const crossRX = document.getElementById('qq-cross-rx');
     const crossRY = document.getElementById('qq-cross-ry');
     const coreR = document.getElementById('qq-core-right');
+    const monoReticleL = document.getElementById('qq-mono-reticle-l');
+    const monoReticleR = document.getElementById('qq-mono-reticle-r');
     const coordsEl = document.getElementById('pointer-coords');
 
     if (!svg || !ringLeft || !ringRight) return;
@@ -123,6 +125,14 @@
       setCrosshair(208 + gaze.cx * 28, 240 + gaze.cy * 24, crossLX, crossLY, coreL);
       setCrosshair(432 + gaze.cx * 28, 240 + gaze.cy * 24, crossRX, crossRY, coreR);
 
+      if (monoReticleL && monoReticleR) {
+        const mx = (gaze.cx * 11).toFixed(2);
+        const my = (gaze.cy * 9).toFixed(2);
+        const tr = 'translate(' + mx + ' ' + my + ')';
+        monoReticleL.setAttribute('transform', tr);
+        monoReticleR.setAttribute('transform', tr);
+      }
+
       wake.vx *= 0.9;
       wake.vy *= 0.9;
       wake.energy = Math.hypot(wake.vx, wake.vy);
@@ -131,36 +141,40 @@
     renderFrame(0);
     if (reducedMotion) return;
 
-    window.addEventListener('pointermove', function (e) {
-      if (coordsEl) {
-        coordsEl.textContent = 'PTR X:' + String(Math.round(e.clientX)).padStart(4, '0') +
-          ' Y:' + String(Math.round(e.clientY)).padStart(4, '0');
-      }
-      if (!isVisible) return;
-      const rect = svg.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+    const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-      const centerX = rect.left + rect.width * 0.5;
-      const centerY = rect.top + rect.height * 0.5;
-      gaze.nx = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.45)));
-      gaze.ny = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.45)));
+    if (supportsFinePointer) {
+      window.addEventListener('pointermove', function (e) {
+        if (coordsEl) {
+          coordsEl.textContent = 'PTR X:' + String(Math.round(e.clientX)).padStart(4, '0') +
+            ' Y:' + String(Math.round(e.clientY)).padStart(4, '0');
+        }
+        if (!isVisible) return;
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
 
-      const localX = ((e.clientX - rect.left) / rect.width) * 640;
-      const localY = ((e.clientY - rect.top) / rect.height) * 480;
+        const centerX = rect.left + rect.width * 0.5;
+        const centerY = rect.top + rect.height * 0.5;
+        gaze.nx = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.45)));
+        gaze.ny = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.45)));
 
-      if (localX > -80 && localX < 720 && localY > -80 && localY < 560) {
-        const dvx = Math.max(-38, Math.min(38, (localX - lastLocalX) * 0.85));
-        const dvy = Math.max(-38, Math.min(38, (localY - lastLocalY) * 0.85));
-        wake.x = localX;
-        wake.y = localY;
-        wake.vx = wake.vx * 0.5 + dvx * 0.5;
-        wake.vy = wake.vy * 0.5 + dvy * 0.5;
-        wake.energy = Math.hypot(wake.vx, wake.vy);
-      }
+        const localX = ((e.clientX - rect.left) / rect.width) * 640;
+        const localY = ((e.clientY - rect.top) / rect.height) * 480;
 
-      lastLocalX = localX;
-      lastLocalY = localY;
-    }, { passive: true });
+        if (localX > -80 && localX < 720 && localY > -80 && localY < 560) {
+          const dvx = Math.max(-38, Math.min(38, (localX - lastLocalX) * 0.85));
+          const dvy = Math.max(-38, Math.min(38, (localY - lastLocalY) * 0.85));
+          wake.x = localX;
+          wake.y = localY;
+          wake.vx = wake.vx * 0.5 + dvx * 0.5;
+          wake.vy = wake.vy * 0.5 + dvy * 0.5;
+          wake.energy = Math.hypot(wake.vx, wake.vy);
+        }
+
+        lastLocalX = localX;
+        lastLocalY = localY;
+      }, { passive: true });
+    }
 
     if ('IntersectionObserver' in window) {
       const heroEl = document.getElementById('hero');
@@ -171,9 +185,17 @@
       }
     }
 
+    let coarseAccum = 0;
+
     function tick(_, deltaTime) {
       if (!isVisible) return;
-      t += Math.min(deltaTime || 16.6, 50) * 0.001;
+      const dt = Math.min(deltaTime || 16.6, 50) * 0.001;
+      t += dt;
+      if (!supportsFinePointer) {
+        coarseAccum += dt;
+        if (coarseAccum < 0.033) return;
+        coarseAccum = 0;
+      }
       renderFrame(t);
     }
 
