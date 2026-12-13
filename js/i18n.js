@@ -102,6 +102,13 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute('aria-label', dict[key]);
+      }
+    });
+
     const orbitText = document.getElementById('orbit-badge-text');
     if (orbitText && dict['projects.orbit']) {
       orbitText.textContent = dict['projects.orbit'];
@@ -137,6 +144,9 @@
       commitStaticNodes(dict, null);
       if (window.QQ.kinetic && typeof window.QQ.kinetic.rebuild === 'function') {
         window.QQ.kinetic.rebuild();
+      }
+      if (window.QQ.scrollChoreography && typeof window.QQ.scrollChoreography.refreshLeadTypewriter === 'function') {
+        window.QQ.scrollChoreography.refreshLeadTypewriter();
       }
       if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
       return;
@@ -182,6 +192,9 @@
         fadeTargets.forEach(function (item) {
           item.el.classList.remove('is-swapping');
         });
+        if (window.QQ.scrollChoreography && typeof window.QQ.scrollChoreography.refreshLeadTypewriter === 'function') {
+          window.QQ.scrollChoreography.refreshLeadTypewriter();
+        }
       });
     }, 115);
 
@@ -195,6 +208,9 @@
       if (token !== swapToken) return;
       if (window.QQ.kinetic && typeof window.QQ.kinetic.rebuild === 'function') {
         window.QQ.kinetic.rebuild();
+      }
+      if (window.QQ.scrollChoreography && typeof window.QQ.scrollChoreography.refreshLeadTypewriter === 'function') {
+        window.QQ.scrollChoreography.refreshLeadTypewriter();
       }
       if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
     });

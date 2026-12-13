@@ -11,6 +11,7 @@
   let autoDarkActive = false;
   let waveRingEl = null;
   let activeWaveAnim = null;
+  let activeViewTransition = null;
   let shutterBackdropEl = null;
   let shutterCols = [];
 
@@ -20,10 +21,9 @@
     if (meta) {
       meta.setAttribute('content', isDark ? '#0C0E10' : '#F1F2EE');
     }
-    const btn = document.getElementById('theme-toggle');
-    if (btn) {
+    document.querySelectorAll('#theme-toggle, [data-theme-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(isDark));
-    }
+    });
   }
 
   function applyManualTheme(theme, persist) {
@@ -37,6 +37,7 @@
 
     if (shutterBackdropEl && (manualTheme === 'dark' || (manualTheme === 'light' && persist))) {
       shutterBackdropEl.style.opacity = '0';
+      shutterBackdropEl.style.visibility = 'hidden';
     }
 
     if (persist) {
@@ -57,25 +58,13 @@
     return waveRingEl;
   }
 
-  function revealThemeFromButton(targetTheme, triggerEl) {
-    applyManualTheme(targetTheme, true);
-
-    if (reducedMotion || !triggerEl) return;
-
+  function playWaveRing(x, y, maxRadius) {
     const ring = ensureWaveRing();
-    const rect = triggerEl.getBoundingClientRect();
-    const x = rect.left + rect.width * 0.5;
-    const y = rect.top + rect.height * 0.5;
-    const maxRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-    const diameter = Math.ceil(maxRadius * 2.08);
+    const baseSize = 280;
+    const endScale = Math.max(1.8, (maxRadius * 2.06) / baseSize);
 
-    ring.style.width = diameter + 'px';
-    ring.style.height = diameter + 'px';
-    ring.style.left = (x - diameter * 0.5) + 'px';
-    ring.style.top = (y - diameter * 0.5) + 'px';
+    ring.style.left = (x - baseSize * 0.5) + 'px';
+    ring.style.top = (y - baseSize * 0.5) + 'px';
 
     if (activeWaveAnim) {
       try { activeWaveAnim.cancel(); } catch (_) {}
@@ -85,12 +74,12 @@
     if (typeof ring.animate === 'function') {
       activeWaveAnim = ring.animate(
         [
-          { transform: 'scale(0.01)', opacity: 0.72 },
-          { transform: 'scale(0.55)', opacity: 0.42, offset: 0.45 },
-          { transform: 'scale(1)', opacity: 0 }
+          { transform: 'scale(0.05)', opacity: 0.78 },
+          { transform: 'scale(' + (endScale * 0.52).toFixed(3) + ')', opacity: 0.45, offset: 0.45 },
+          { transform: 'scale(' + endScale.toFixed(3) + ')', opacity: 0 }
         ],
         {
-          duration: 520,
+          duration: 480,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: 'forwards'
         }
@@ -99,6 +88,63 @@
         activeWaveAnim = null;
       };
     }
+  }
+
+  function revealThemeFromButton(targetTheme, triggerEl) {
+    if (reducedMotion || !triggerEl) {
+      applyManualTheme(targetTheme, true);
+      return;
+    }
+
+    const rect = triggerEl.getBoundingClientRect();
+    const x = rect.left + rect.width * 0.5;
+    const y = rect.top + rect.height * 0.5;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    if (typeof document.startViewTransition === 'function') {
+      if (activeViewTransition) {
+        try { activeViewTransition.skipTransition(); } catch (_) {}
+        activeViewTransition = null;
+      }
+
+      root.classList.add('is-theme-vt');
+      const vt = document.startViewTransition(function () {
+        applyManualTheme(targetTheme, true);
+      });
+      activeViewTransition = vt;
+
+      vt.ready.then(function () {
+        if (activeViewTransition !== vt) return;
+        document.documentElement.animate(
+          {
+            clipPath: [
+              'circle(0px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)',
+              'circle(' + Math.ceil(maxRadius * 1.04) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)'
+            ]
+          },
+          {
+            duration: 460,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+        playWaveRing(x, y, maxRadius);
+      }).catch(function () {});
+
+      vt.finished.finally(function () {
+        if (activeViewTransition === vt) {
+          activeViewTransition = null;
+          root.classList.remove('is-theme-vt');
+        }
+      });
+      return;
+    }
+
+    applyManualTheme(targetTheme, true);
+    playWaveRing(x, y, maxRadius);
   }
 
   function ensureDarkShutterBackdrop() {
@@ -159,12 +205,16 @@
       onUpdate: function (self) {
         if (manualTheme === 'dark') {
           shutterBackdropEl.style.opacity = '0';
+          shutterBackdropEl.style.visibility = 'hidden';
           return;
         }
         const p = self.progress;
-        shutterBackdropEl.style.opacity = p > 0.005 ? '1' : '0';
+        const show = p > 0.005;
+        shutterBackdropEl.style.opacity = show ? '1' : '0';
+        shutterBackdropEl.style.visibility = show ? 'visible' : 'hidden';
 
-        for (let i = 0; i < shutterCols.length; i++) {
+        const activeCols = window.innerWidth <= 768 ? 3 : shutterCols.length;
+        for (let i = 0; i < activeCols; i++) {
           const start = colOffsets[i];
           const localP = Math.max(0, Math.min(1, (p - start) / (1 - start)));
           const eased = 1 - Math.pow(1 - localP, 2.2);
@@ -182,12 +232,14 @@
       },
       onLeave: function () {
         if (manualTheme === 'dark') return;
+        shutterBackdropEl.style.visibility = 'visible';
         shutterBackdropEl.style.opacity = '1';
         shutterCols.forEach(function (c) { c.style.transform = 'translate3d(0, 0%, 0)'; });
         setAutoDark(true);
       },
       onLeaveBack: function () {
         shutterBackdropEl.style.opacity = '0';
+        shutterBackdropEl.style.visibility = 'hidden';
         shutterCols.forEach(function (c) { c.style.transform = 'translate3d(0, 100%, 0)'; });
         setAutoDark(false);
       }
@@ -202,13 +254,12 @@
 
     applyManualTheme(saved === 'dark' ? 'dark' : 'light', false);
 
-    const toggleBtn = document.getElementById('theme-toggle');
-    if (toggleBtn) {
+    document.querySelectorAll('#theme-toggle, [data-theme-toggle]').forEach(function (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
         const currentlyDark = manualTheme === 'dark' || autoDarkActive;
         revealThemeFromButton(currentlyDark ? 'light' : 'dark', toggleBtn);
       });
-    }
+    });
   }
 
   window.QQ.theme = {

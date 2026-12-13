@@ -142,15 +142,28 @@
     if (reducedMotion) return;
 
     const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const orbitalWrap = document.getElementById('qq-orbital-wrap');
+    let isMobileViewport = window.innerWidth <= 768;
+    let cachedRect = null;
+
+    function refreshRect() {
+      isMobileViewport = window.innerWidth <= 768;
+      cachedRect = (!isMobileViewport && svg) ? svg.getBoundingClientRect() : null;
+    }
+
+    window.addEventListener('resize', refreshRect, { passive: true });
+    refreshRect();
 
     if (supportsFinePointer) {
       window.addEventListener('pointermove', function (e) {
+        if (isMobileViewport) return;
         if (coordsEl) {
           coordsEl.textContent = 'PTR X:' + String(Math.round(e.clientX)).padStart(4, '0') +
             ' Y:' + String(Math.round(e.clientY)).padStart(4, '0');
         }
         if (!isVisible) return;
-        const rect = svg.getBoundingClientRect();
+        const rect = cachedRect || svg.getBoundingClientRect();
+        cachedRect = rect;
         if (!rect.width || !rect.height) return;
 
         const centerX = rect.left + rect.width * 0.5;
@@ -181,21 +194,21 @@
       if (heroEl) {
         new IntersectionObserver(function (entries) {
           isVisible = entries[0].isIntersecting;
+          if (isVisible) refreshRect();
         }, { threshold: 0.01 }).observe(heroEl);
       }
     }
 
-    let coarseAccum = 0;
+    let frameAccum = 0;
 
     function tick(_, deltaTime) {
-      if (!isVisible) return;
+      if (!isVisible || isMobileViewport || (orbitalWrap && orbitalWrap.offsetParent === null)) return;
       const dt = Math.min(deltaTime || 16.6, 50) * 0.001;
       t += dt;
-      if (!supportsFinePointer) {
-        coarseAccum += dt;
-        if (coarseAccum < 0.033) return;
-        coarseAccum = 0;
-      }
+      // Cap organic background SVG morph at ~30fps — identical fluidity, half the CPU/DOM cost
+      frameAccum += dt;
+      if (frameAccum < 0.032) return;
+      frameAccum = 0;
       renderFrame(t);
     }
 

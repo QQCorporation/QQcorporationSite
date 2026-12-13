@@ -7,18 +7,21 @@
 
   function initLenisAndScrollTrigger() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const isNarrowViewport = window.innerWidth <= 768;
 
     if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
       window.gsap.registerPlugin(window.ScrollTrigger);
       window.ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
-    if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+    // Use native 60-120Hz browser scroll on touch & mobile viewports; smooth Lenis on desktop
+    if (!reducedMotion && !isCoarsePointer && !isNarrowViewport && typeof window.Lenis !== 'undefined') {
       const lenis = new window.Lenis({
-        duration: 1.15,
+        duration: 0.9,
         easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
         smoothWheel: true,
-        touchMultiplier: 1.4
+        touchMultiplier: 1.2
       });
 
       window.QQ.lenis = lenis;
@@ -305,12 +308,31 @@
       if (alertBox) alertBox.hidden = true;
     }
 
+    function validateSingleField(fieldName, el) {
+      const val = (el.value || '').trim();
+      if (fieldName === 'name') {
+        return setFieldError(el, 'err-name', (!val || val.length > 100) ? 'form.errName' : '');
+      }
+      if (fieldName === 'contact') {
+        return setFieldError(el, 'err-contact', (!val || val.length < 3 || val.length > 120) ? 'form.errContact' : '');
+      }
+      if (fieldName === 'message') {
+        return setFieldError(el, 'err-message', (!val || val.length < 5 || val.length > 1500) ? 'form.errMessage' : '');
+      }
+      return true;
+    }
+
     ['name', 'contact', 'message'].forEach(function (fieldName) {
       const el = form.elements[fieldName];
       if (!el) return;
       el.addEventListener('input', function () {
         setFieldError(el, 'err-' + fieldName, '');
         hideAlert();
+      });
+      el.addEventListener('blur', function () {
+        if ((el.value || '').trim().length > 0) {
+          validateSingleField(fieldName, el);
+        }
       });
     });
 
@@ -468,9 +490,14 @@
     const scrollEl = document.getElementById('case-scroll');
     const indexEl = document.getElementById('case-index');
     const statusEl = document.getElementById('case-status');
+    const urlEl = document.getElementById('case-url');
     const imgEl = document.getElementById('case-img');
+    const videoEl = document.getElementById('case-video');
     const titleEl = document.getElementById('case-title');
     const tagsEl = document.getElementById('case-tags');
+    const specTypeEl = document.getElementById('case-spec-type');
+    const specRoleEl = document.getElementById('case-spec-role');
+    const specDeliveryEl = document.getElementById('case-spec-delivery');
     const challengeEl = document.getElementById('case-challenge');
     const solutionEl = document.getElementById('case-solution');
     const outcomeEl = document.getElementById('case-outcome');
@@ -494,10 +521,30 @@
 
       if (indexEl) indexEl.textContent = item.index;
       if (statusEl) statusEl.textContent = loc.status;
+      if (urlEl) {
+        urlEl.textContent = item.liveUrl ? item.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : item.index;
+      }
       if (titleEl) titleEl.textContent = loc.title;
+      if (specTypeEl) specTypeEl.textContent = loc.specType || '—';
+      if (specRoleEl) specRoleEl.textContent = loc.specRole || '—';
+      if (specDeliveryEl) specDeliveryEl.textContent = loc.specDelivery || '—';
       if (challengeEl) challengeEl.textContent = loc.challenge;
       if (solutionEl) solutionEl.textContent = loc.solution;
       if (outcomeEl) outcomeEl.textContent = loc.outcome;
+
+      if (videoEl) {
+        if (item.videoSrc) {
+          videoEl.hidden = false;
+          if (videoEl.getAttribute('src') !== item.videoSrc) {
+            videoEl.setAttribute('src', item.videoSrc);
+          }
+          videoEl.play().catch(function () {});
+        } else {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.hidden = true;
+        }
+      }
 
       if (imgEl) {
         imgEl.classList.remove('is-broken');
@@ -567,6 +614,7 @@
     function closeCase(restoreFocus) {
       if (!activeCaseId) return;
       activeCaseId = null;
+      if (videoEl) videoEl.pause();
       sheet.classList.remove('is-open');
       sheet.setAttribute('aria-hidden', 'true');
       if (backdrop) {
@@ -692,16 +740,38 @@
     initDirectContacts();
     initScrollReveals();
 
+    // Live UTC+3 Studio Clock in Footer (tabular-nums, zero layout shift)
+    const clockEl = document.getElementById('studio-clock');
+    if (clockEl) {
+      function tickClock() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const msk = new Date(utcMs + 3 * 3600000);
+        const hh = String(msk.getHours()).padStart(2, '0');
+        const mm = String(msk.getMinutes()).padStart(2, '0');
+        const ss = String(msk.getSeconds()).padStart(2, '0');
+        clockEl.textContent = 'MSK // ' + hh + ':' + mm + ':' + ss + ' UTC+3';
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+    }
+
     // Floating desktop header: tracks Hero dark-right overlap + scrolled pill backing
     const headerEl = document.getElementById('site-header');
     const heroEl = document.getElementById('hero');
     if (headerEl) {
       let lastScrolled = false;
       let lastOverHero = true;
+      let heroBottomY = heroEl ? (heroEl.offsetTop + heroEl.offsetHeight) : window.innerHeight * 0.85;
+
+      function measureHeroBottom() {
+        heroBottomY = heroEl ? (heroEl.offsetTop + heroEl.offsetHeight) : window.innerHeight * 0.85;
+      }
+
       function syncHeaderChrome() {
         const y = window.scrollY || window.pageYOffset || 0;
         const scrolled = y > 40;
-        const overHero = heroEl ? heroEl.getBoundingClientRect().bottom > 56 : y < window.innerHeight * 0.85;
+        const overHero = y < heroBottomY - 56;
 
         if (scrolled !== lastScrolled) {
           lastScrolled = scrolled;
@@ -712,9 +782,13 @@
           headerEl.classList.toggle('is-over-hero', overHero);
         }
       }
+      measureHeroBottom();
       syncHeaderChrome();
       window.addEventListener('scroll', syncHeaderChrome, { passive: true });
-      window.addEventListener('resize', syncHeaderChrome, { passive: true });
+      window.addEventListener('resize', function () {
+        measureHeroBottom();
+        syncHeaderChrome();
+      }, { passive: true });
     }
 
     if (window.QQ.preloader) {

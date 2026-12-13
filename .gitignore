@@ -1,11 +1,15 @@
-# Private server lead storage (152-FZ PDn — never commit!)
+# Private server lead storage & secrets (152-FZ PDn — never commit!)
 storage/leads.jsonl
 storage/*.log
 storage/*.json
+storage/secrets.php
 
 # Environment & secrets
 .env
 .env.*
+
+# Local audit / tooling artifacts
+.taste-skill/
 
 # OS & editor files
 .DS_Store

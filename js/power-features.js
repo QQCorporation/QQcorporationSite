@@ -53,18 +53,8 @@
         break;
       }
       case 'fire-rocket': {
-        scrollToSection('#contact');
-        const lBtn = document.getElementById('launcher-btn');
-        if (lBtn) {
-          // Rapidly charge remaining clicks to trigger countdown & launch
-          let clicks = 0;
-          const burst = setInterval(function () {
-            lBtn.click();
-            clicks += 1;
-            if (clicks >= 5 || lBtn.classList.contains('is-armed')) {
-              clearInterval(burst);
-            }
-          }, 95);
+        if (window.QQ.doorEasterEgg && typeof window.QQ.doorEasterEgg.fire === 'function') {
+          window.QQ.doorEasterEgg.fire();
         }
         break;
       }
@@ -258,16 +248,28 @@
   function initScrollProgressAndMagnetics() {
     const bar = document.getElementById('scroll-progress');
     if (bar) {
+      let cachedMaxScroll = 1;
+      function measureScrollMax() {
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
       function updateProgress() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const p = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
         bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       }
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress, { passive: true });
+      measureScrollMax();
       if (window.QQ.lenis) {
         window.QQ.lenis.on('scroll', updateProgress);
+      } else {
+        window.addEventListener('scroll', updateProgress, { passive: true });
       }
+      window.addEventListener('resize', function () {
+        measureScrollMax();
+        updateProgress();
+      }, { passive: true });
+      window.addEventListener('load', function () {
+        measureScrollMax();
+        updateProgress();
+      }, { once: true });
       updateProgress();
     }
 

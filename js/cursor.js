@@ -47,10 +47,13 @@
 
     function tick() {
       if (!visible) return;
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) return;
       // Slower silky lerp in giant CTA aura mode, snappier elsewhere
       const ease = currentMode === 'cta' ? 0.11 : 0.22;
-      curX += (targetX - curX) * ease;
-      curY += (targetY - curY) * ease;
+      curX += dx * ease;
+      curY += dy * ease;
       cursorEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
     }
 

@@ -6,8 +6,8 @@
   window.QQ = window.QQ || {};
 
   const SESSION_KEY = 'qq_preloaded';
-  // Testing mode: play full preloader + hero motion on every reload (set false for production once-per-session)
-  const PLAY_ON_EVERY_LOAD = true;
+  // Production mode: play full shutter preloader once per session (Alt+R replays Hero motion anytime)
+  const PLAY_ON_EVERY_LOAD = false;
 
   function finishImmediately(preloader) {
     if (preloader) {

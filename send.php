@@ -16,10 +16,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// === CONFIGURATION (fill before production deploy) ===
-$TG_BOT_TOKEN  = getenv('QQ_TG_BOT_TOKEN') ?: ''; // e.g. '123456:ABC-DEF...'
-$TG_CHAT_ID    = getenv('QQ_TG_CHAT_ID')   ?: ''; // e.g. '-1001234567890' or your user ID
-$MAIL_TO       = getenv('QQ_MAIL_TO')      ?: ''; // optional fallback email
+// === CONFIGURATION (prefer optional gitignored storage/secrets.php or server env vars) ===
+$localSecrets = __DIR__ . '/storage/secrets.php';
+$sec = is_file($localSecrets) ? (require $localSecrets) : [];
+if (!is_array($sec)) {
+    $sec = [];
+}
+$TG_BOT_TOKEN  = (string)(getenv('QQ_TG_BOT_TOKEN') ?: ($sec['tg_bot_token'] ?? ''));
+$TG_CHAT_ID    = (string)(getenv('QQ_TG_CHAT_ID')   ?: ($sec['tg_chat_id']   ?? ''));
+$MAIL_TO       = (string)(getenv('QQ_MAIL_TO')      ?: ($sec['mail_to']      ?? ''));
 $RATE_MAX      = 5;    // max requests per window per hashed IP
 $RATE_WINDOW_S = 3600; // 1 hour sliding window
 
@@ -185,7 +190,10 @@ if ($MAIL_TO !== '') {
     $mailSent = @mail($MAIL_TO, $subject, $body, $headers);
 }
 
-if (!$saved && !$tgSent && !$mailSent) {
+$alertConfigured = ($TG_BOT_TOKEN !== '' && $TG_CHAT_ID !== '') || $MAIL_TO !== '';
+$alertDelivered = $tgSent || $mailSent;
+
+if (!$saved && !$alertDelivered) {
     http_response_code(500);
     echo json_encode(['ok' => false, 'error' => 'delivery_failed']);
     exit;
@@ -194,5 +202,10 @@ if (!$saved && !$tgSent && !$mailSent) {
 echo json_encode([
     'ok'        => true,
     'ticket'    => $ticket,
-    'delivered' => ['storage' => $saved, 'telegram' => $tgSent, 'mail' => $mailSent]
+    'delivered' => [
+        'storage'          => $saved,
+        'telegram'         => $tgSent,
+        'mail'             => $mailSent,
+        'alert_configured' => $alertConfigured
+    ]
 ], JSON_UNESCAPED_UNICODE);
